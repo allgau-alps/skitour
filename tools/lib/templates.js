@@ -138,13 +138,22 @@ function generateProfileDetailPage(p, profileImageBaseName, relativePath, backLi
         ${backLink ? `<a href="${backLink}" id="dynamic-back-link" class="back-link">&larr; Back</a>` : ''}
 
         <h1>Snow Profile: ${p.ort}</h1>
+        <div class="profile-meta">
+            ${p.datum ? `<p><strong>Date:</strong> ${p.datum}</p>` : ''}
+            ${p.seehoehe ? `<p><strong>Elevation:</strong> ${p.seehoehe} m</p>` : ''}
+            ${p.exposition || p.aspect ? `<p><strong>Aspect:</strong> ${translateAspect(p.exposition) !== '-' ? translateAspect(p.exposition) : p.aspect}</p>` : ''}
+            ${p.neigung ? `<p><strong>Slope:</strong> ${p.neigung}&deg;</p>` : ''}
+            ${p.ectScore ? `<p><strong>ECT:</strong> ${p.ectScore}</p>` : ''}
+            ${p.stability ? `<p><strong>Stability:</strong> ${p.stability}</p>` : ''}
+            ${p.comments_en || p.comments ? `<p>${p.comments_en || p.comments}</p>` : ''}
+        </div>
         <div class="profile-image-container">
-            <div class="profile-image">
+            ${profileImageBaseName ? `<div class="profile-image">
                 <a href="${profileImageBaseName}" target="_blank">
                     <img src="${profileImageBaseName}" alt="Snow Profile Image" loading="lazy">
                 </a>
-            </div>
-            <a href="https://lawis.at" target="_blank" class="lawis-link">View on LAWIS.at</a>
+            </div>` : '<p>Profile graphic is available in the avalanche.report profiles app.</p>'}
+            <a href="${p.external_url || 'https://lawinen.report/profiles'}" target="_blank" class="lawis-link">View profile on lawinen.report</a>
         </div>
     </div>
     <script>
@@ -399,6 +408,22 @@ function generateIncidentPage(inc, imagesHtml, weatherLink, profilesHtml, relati
         </div>
 ` : ''}
             
+            ${inc.details?.avalanche ? `
+            <div class="incident-description">
+                <h3>Avalanche details</h3>
+                <p>${[
+                    inc.details.avalanche.size ? `Size: ${inc.details.avalanche.size}` : '',
+                    inc.details.avalanche.type ? `Type: ${inc.details.avalanche.type}` : '',
+                    inc.details.avalanche.trigger ? `Trigger: ${inc.details.avalanche.trigger}` : '',
+                    inc.details.avalanche.dangerRating ? `Danger rating: ${inc.details.avalanche.dangerRating}` : '',
+                    inc.details.involved && inc.details.involved.numberInvolved != null ? `People involved: ${inc.details.involved.numberInvolved}` : '',
+                    inc.details.involved && inc.details.involved.partlyBuried ? `Partly buried: ${inc.details.involved.partlyBuried}` : '',
+                    inc.details.involved && inc.details.involved.fatalities ? `Fatalities: ${inc.details.involved.fatalities}` : ''
+                ].filter(Boolean).join(' &middot; ')}</p>
+                ${inc.details.attachments && inc.details.attachments.length ? `<p>${inc.details.attachments.length} attachment(s) on the source report.</p>` : ''}
+            </div>
+` : ''}
+
             ${description_en ? `
             <div class="incident-description">
                 <h3>Description</h3>
@@ -421,7 +446,7 @@ function generateIncidentPage(inc, imagesHtml, weatherLink, profilesHtml, relati
 ` : ''}
             
             <div class="incident-links" style="text-align:center;">
-                <a href="https://lawis.at" target="_blank" class="lawis-link">View on LAWIS.at</a>
+                <a href="${inc.url || 'https://lawinen.report/incidents'}" target="_blank" class="lawis-link">View source report</a>
             </div>
         </div>
 

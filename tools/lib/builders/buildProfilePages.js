@@ -53,7 +53,10 @@ function buildProfilePages() {
                             neigung: lp.slope || '?', // Incidents might not have slope
                             region: 'Archived',
                             latitude: lp.latitude,
-                            longitude: lp.longitude
+                            longitude: lp.longitude,
+                            ectScore: lp.ectScore,
+                            stability: lp.stability,
+                            external_url: lp.external_url || lp.url
                         });
                     }
                 });
@@ -219,7 +222,8 @@ function buildProfilePages() {
                 fs.copyFileSync(imgPath, path.join(destImgDir, imgName));
             }
 
-            const html = generateProfileDetailPage(p, `images/${imgName}`, '../', 'index.html');
+            const hasImage = fs.existsSync(imgPath);
+            const html = generateProfileDetailPage(p, hasImage ? `images/${imgName}` : null, '../', 'index.html');
             try {
                 fs.writeFileSync(path.join(profilesDir, `${pId}.html`), html);
             } catch (err) {

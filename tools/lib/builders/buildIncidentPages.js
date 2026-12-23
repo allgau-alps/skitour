@@ -9,6 +9,15 @@ function computeBulletinPath(inc) {
     // Determine correct bulletin region based on incident's region/subregion
     let slug = 'allgau-alps-central'; // default
 
+    // avalanche.report micro-region is authoritative when present.
+    const microSlug = {
+        'DE-BY-11': 'allgau-prealps',
+        'DE-BY-12': 'allgau-alps-central',
+        'AT-08-01': 'allgau-alps-west',
+        'AT-07-01': 'allgau-alps-east'
+    }[inc.avalancheRegion];
+    if (microSlug) slug = microSlug;
+
     // regionId 2 = Vorarlberg = allgau-alps-west
     // regionId 1 = Tirol = usually allgau-alps-east, but subregionId 158 (Allgäuer Alpen) can be west
     if (inc.regionId === 2) slug = 'allgau-alps-west';
@@ -131,7 +140,11 @@ function buildIncidentPages() {
         const sourceImagesDir = path.join(PATHS.incidentImages, String(inc.id));
         const hasImages = fs.existsSync(sourceImagesDir) && fs.readdirSync(sourceImagesDir).length > 0;
 
-        return (hasDesc || hasImages) && !excludedIds.includes(String(inc.id));
+        // avalanche.report incidents often have no description text;
+        // structured detail / attachments still make them real reports.
+        const hasStructured = !!(inc.avalancheReportId || inc.details?.avalanche ||
+            (inc.details?.attachments && inc.details.attachments.length > 0));
+        return (hasDesc || hasImages || hasStructured) && !excludedIds.includes(String(inc.id));
     });
 
     // Ensure output dirs
