@@ -109,6 +109,24 @@ const SOURCES = [
     }
 ];
 
+// Season backfill (see tools/lib/backfill.js).
+// seasonStartBySource: first bulletin date of the current season per
+// source, verified against the bulletin JSON endpoints. Update these
+// each autumn when each service publishes its first bulletin; if they
+// go stale (previous season), backfill falls back to a bounded rolling
+// lookback window rather than reaching into the previous season.
+// maxSourceDaysPerRun caps one run's healing work (oldest first); any
+// remainder is picked up by the next scheduled run.
+const BACKFILL = {
+    seasonStartBySource: {
+        'AT-07': '2026-11-27',
+        'AT-08': '2026-11-28',
+        'DE-BY': '2026-12-04'
+    },
+    maxSourceDaysPerRun: 80,
+    staleConfigLookbackDays: 62
+};
+
 // File Paths
 const PATHS = {
     data: DATA_DIR,
@@ -149,5 +167,6 @@ module.exports = {
     REGION_CONFIG,
     REGION_PDF_MAP,
     SOURCES,
+    BACKFILL,
     PATHS
 };

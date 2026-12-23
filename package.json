@@ -19,7 +19,8 @@
     "serve": "serve .",
     "lint": "eslint tools snow-depth",
     "lint:fix": "eslint tools snow-depth --fix",
-    "test:restart": "node tools/test_restart.js"
+    "test:restart": "node tools/test_restart.js",
+    "test:backfill": "node tools/test_backfill.js"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.8.11",

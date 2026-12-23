@@ -3,7 +3,8 @@ const path = require('path');
 const { fetchJsonWithRetry } = require('./lib/fetcher');
 const { processBulletinForPdfs } = require('./pdf_fetcher');
 const { formatDate, log } = require('./lib/utils');
-const { SOURCES, PATHS } = require('./lib/config');
+const { SOURCES, PATHS, BACKFILL, REGION_PDF_MAP } = require('./lib/config');
+const { planBackfill, isSourceDayComplete } = require('./lib/backfill');
 
 // Determine target date
 // Default: Today
@@ -19,6 +20,11 @@ if (!fs.existsSync(CACHE_DIR)) fs.mkdirSync(CACHE_DIR, { recursive: true });
 
 // Stats tracking
 const stats = { fetched: 0, cached: 0, pdfsNew: 0, pdfsUpdated: 0, errors: 0, noBulletin: 0 };
+// Backfill failures are tracked separately: they are logged loudly and
+// retried next run, but must not fail this run — a failed fetch step
+// skips build/commit in the workflow, which would discard every
+// backfilled day already fetched in this run.
+const backfillStats = { planned: 0, missingTotal: 0, remainingAfterCap: 0, errors: 0 };
 
 // Helper to fetch and process a single source
 /**
@@ -31,7 +37,8 @@ const stats = { fetched: 0, cached: 0, pdfsNew: 0, pdfsUpdated: 0, errors: 0, no
  * @param {string} dateStr - Date string in YYYY-MM-DD format
  * @returns {Promise<boolean>} True if successful, false otherwise
  */
-async function fetchAndProcess(source, dateStr) {
+async function fetchAndProcess(source, dateStr, opts = {}) {
+    const errorStats = opts.backfill ? backfillStats : stats;
     const url = source.url(dateStr);
     const cacheFile = path.join(CACHE_DIR, `${source.name}_${dateStr}.json`);
 
@@ -70,7 +77,7 @@ async function fetchAndProcess(source, dateStr) {
                 if (result && result.status === 'new') stats.pdfsNew++;
                 if (result && result.status === 'updated') stats.pdfsUpdated++;
                 // PDF failures must fail the run, not pass silently.
-                if (result && result.errors > 0) stats.errors += result.errors;
+                if (result && result.errors > 0) errorStats.errors += result.errors;
             }
         }
 
@@ -90,12 +97,86 @@ async function fetchAndProcess(source, dateStr) {
             stats.noBulletin++;
             return true;
         }
-        log.error(`${source.name} processing failed`, e);
-        stats.errors++;
+        log.error(`${source.name} processing failed${opts.backfill ? ' (backfill; will retry next run)' : ''}`, e);
+        errorStats.errors++;
         return false;
     }
 }
 
+
+/**
+ * Is a past source-day fully archived? Complete means the bulletin JSON
+ * is cached and every micro-region PDF that bulletin covers is on disk
+ * at data/pdfs/<slug>/<date>.pdf (the builder copies from there into
+ * archive/<slug>/<month>/). A cached bulletin covering none of our
+ * micro-regions expects no PDF and counts as complete.
+ */
+function isArchived(sourceName, dateStr) {
+    const cacheFile = path.join(CACHE_DIR, `${sourceName}_${dateStr}.json`);
+    const cacheExists = fs.existsSync(cacheFile);
+    let cacheParses = false;
+    let expectedSlugs = [];
+    if (cacheExists) {
+        try {
+            const data = JSON.parse(fs.readFileSync(cacheFile, 'utf-8'));
+            cacheParses = true;
+            const bulletins = Array.isArray(data) ? data : data.bulletins;
+            for (const bulletin of bulletins || []) {
+                for (const r of bulletin.regions || []) {
+                    const slug = REGION_PDF_MAP[typeof r === 'string' ? r : r.regionID];
+                    if (slug && !expectedSlugs.includes(slug)) expectedSlugs.push(slug);
+                }
+            }
+        } catch (e) {
+            log.warn(`${sourceName} ${dateStr}: cached bulletin JSON unreadable (${e.message}); will refetch`);
+        }
+    }
+    return isSourceDayComplete({
+        cacheExists,
+        cacheParses,
+        expectedSlugs,
+        pdfExists: slug => fs.existsSync(path.join(PATHS.pdfs, slug, `${dateStr}.pdf`))
+    });
+}
+
+/**
+ * Heal missing source-days from this season (see lib/backfill.js).
+ * Runs after the normal today/tomorrow fetch so fresh bulletins always
+ * take priority. Oldest first, capped per run; 404 days log as
+ * no-bulletin and stay eligible for retry; other failures are logged
+ * loudly, counted in backfillStats, and retried next run without
+ * failing this run (so already-fetched days still build and commit).
+ */
+async function runBackfill(todayStr) {
+    const { plan, missingTotal, remainingAfterCap } = planBackfill({
+        sourceNames: SOURCES.map(s => s.name),
+        todayStr,
+        backfillConfig: BACKFILL,
+        isComplete: isArchived
+    });
+    backfillStats.planned = plan.length;
+    backfillStats.missingTotal = missingTotal;
+    backfillStats.remainingAfterCap = remainingAfterCap;
+
+    if (missingTotal === 0) {
+        log.info('Backfill: no missing source-days this season.');
+        return;
+    }
+    log.info(`Backfill: ${missingTotal} missing source-day(s) this season; fetching ${plan.length} oldest-first this run`
+        + (remainingAfterCap > 0 ? ` (${remainingAfterCap} remain for later runs)` : '') + '.');
+
+    // Group by date; sources in parallel per date, dates sequential.
+    const byDate = new Map();
+    for (const item of plan) {
+        if (!byDate.has(item.dateStr)) byDate.set(item.dateStr, []);
+        byDate.get(item.dateStr).push(item.sourceName);
+    }
+    for (const [dateStr, sourceNames] of byDate) {
+        log.info(`=== Backfill: ${dateStr} (${sourceNames.join(', ')}) ===`);
+        await Promise.all(sourceNames.map(name =>
+            fetchAndProcess(SOURCES.find(s => s.name === name), dateStr, { backfill: true })));
+    }
+}
 
 (async () => {
     const dates = [targetDate];
@@ -120,11 +201,24 @@ async function fetchAndProcess(source, dateStr) {
         await Promise.all(SOURCES.map(source => fetchAndProcess(source, dStr)));
     }
 
+    // Self-heal missing season days on automatic runs only; an explicit
+    // CLI date stays a single-date fetch exactly as before.
+    if (!process.argv[2]) {
+        await runBackfill(formatDate(targetDate));
+    }
+
     // Summary
     log.info(`--- Summary ---`);
     log.info(`Sources fetched: ${stats.fetched}, cached: ${stats.cached}`);
     log.info(`PDFs new: ${stats.pdfsNew}, updated: ${stats.pdfsUpdated}`);
     if (stats.noBulletin > 0) log.warn(`No bulletin (404, skipped): ${stats.noBulletin}`);
+    if (backfillStats.missingTotal > 0) {
+        log.info(`Backfill: planned ${backfillStats.planned} of ${backfillStats.missingTotal} missing source-day(s)`
+            + (backfillStats.remainingAfterCap > 0 ? `, ${backfillStats.remainingAfterCap} remain for later runs` : ''));
+    }
+    if (backfillStats.errors > 0) {
+        log.error(`Backfill errors: ${backfillStats.errors} (logged above; those days retry next run, fetched days still commit)`);
+    }
     if (stats.errors > 0) log.warn(`Errors: ${stats.errors}`);
 
     process.exit(stats.errors > 0 ? 1 : 0);
