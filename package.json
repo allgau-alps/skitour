@@ -20,7 +20,7 @@
     "fetch:uploads": "node tools/fetch_uploads.js",
     "fetch:chain:profiles": "npm run fetch:incidents && npm run fetch:profiles && npm run enrich:profiles",
     "fetch:all": "npm-run-all -p --continue-on-error fetch:daily fetch:weather:all fetch:report fetch:uploads fetch:chain:profiles",
-    "serve": "serve .",
+    "serve": "npx --yes serve@14 .",
     "lint": "eslint tools snow-depth",
     "lint:fix": "eslint tools snow-depth --fix"
   },
