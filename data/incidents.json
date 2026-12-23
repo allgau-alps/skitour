@@ -1,5 +1,249 @@
 [
   {
+    "id": 9470,
+    "date": "2018-12-09 15:15:00",
+    "location": "Kemptner Scharte",
+    "regionId": 2,
+    "subregionId": 82,
+    "lat": 47.29759,
+    "lon": 10.19694,
+    "url": "https://lawis.at/incident/9470",
+    "details": {
+      "id": 9470,
+      "comments": "Zwei junge Männer wollten bei Schneetreiben und schlechter Sicht zu Fuß vom Wildental aus über die Kemptner Scharte Richtung Mindelheimer Hütte. Kurz vor der Kemptner Scharte löste sich ein Schneebrett und riss beide Männer (23 und 18 Jahre alt) ca. 200 m mit. Einer konnte sich selbst aus dem Schnee befreien und half dann seinem halb verschütteten Kollegen aus den Schneemassen. Er versorgte den am Kopf und Schienbein blutenden Kollegen und setzte einen Notruf ab. Der 23 Jährige erlitt ebenfalls Abschürfungen, Prellungen und Verletzungen an der Schulter. Die beiden Männer wurden trotz widriger Witterungsbedingungen mit dem Hubschrauber geborgen und dann mit der Rettung ins Krankenhaus nach Immenstadt gebracht.",
+      "valid_time": true,
+      "date": "2018-12-09T15:15:00+01:00",
+      "reported": {
+        "date": "2018-12-10T08:44:40+01:00",
+        "name": "Andreas Pecl LWD Vorarlberg",
+        "email": null
+      },
+      "involved": {
+        "dead": 0,
+        "injured": 2,
+        "uninjured": 0,
+        "sweeped": 2,
+        "buried_partial": 2,
+        "buried_total": 0,
+        "equipment": {
+          "standard": {
+            "id": 2,
+            "text": "no"
+          }
+        },
+        "ascent_descent": {
+          "id": 1,
+          "text": "ascent"
+        }
+      },
+      "danger": {
+        "rating": {
+          "id": 3,
+          "level": 3,
+          "text": "considerable"
+        },
+        "problem": {
+          "id": 2,
+          "text": "wind-drifted snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": null,
+          "width": null
+        },
+        "breakheight": null,
+        "type": {
+          "id": 1,
+          "text": "slab"
+        },
+        "size": {
+          "id": 6,
+          "text": "unknown"
+        },
+        "release": {
+          "id": 0,
+          "text": "unknown"
+        }
+      },
+      "location": {
+        "name": "Kemptner Scharte",
+        "elevation": 2080,
+        "longitude": 10.19694,
+        "latitude": 47.29759,
+        "slope_angle": 40,
+        "aspect": {
+          "id": 1,
+          "text": "N"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 2,
+          "text": "Vorarlberg"
+        },
+        "subregion": {
+          "id": 82,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "images": [],
+      "comments_en": "Two young men set out on foot from Wildental towards the Mindelheimer Hütte via the Kemptner Scharte pass in heavy snow and poor visibility. Shortly before reaching the pass, an avalanche broke loose and swept both men (aged 23 and 18) approximately 200 meters down the mountain. One of them managed to free himself from the snow and then helped his companion, who was partially buried, out of the snow. He tended to his companion, who was bleeding from the head and shin, and called for help. The 23-year-old also suffered abrasions, contusions, and a shoulder injury. Despite the adverse weather conditions, both men were rescued by helicopter and then transported by ambulance to the hospital in Immenstadt."
+    },
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2018-12/2018-12-09.pdf"
+  },
+  {
+    "id": 9527,
+    "date": "2019-01-06 14:30:00",
+    "location": "Schoppernau: Diedamskopf - freier Schiraum",
+    "regionId": 2,
+    "subregionId": 82,
+    "lat": 47.33229,
+    "lon": 10.02682,
+    "url": "https://lawis.at/incident/9527",
+    "details": {
+      "id": 9527,
+      "comments": "Im Zuge der letzten Abfahrt auf der blau markierten Piste 20 blieben zwei mit Notfallausrüstung ausgestattete Schifahrer im Bereich Mitteldiedamskopf-Alpe am Pistenrand stehen. Der 26-Jährige verließ die Piste und begab sich in den freien Schiraum. Unmittelbar danach löste sich ein Schneebrett, welches ihn mitriss und ganz verschüttete. Seine Begleiterin, welche auf der gesicherten Piste stehengeblieben war, fuhr daraufhin auf dem Lawinenkegel ab und konnte mittels Oberflächensuche die aus dem Schnee ragenden Beine/Schischuhe ihres Begleiters ausmachen. Sie setzte einen Notruf ab und begann unverzüglich, den verschütteten Mann freizuschaufeln. Dabei wurde sie von eintreffenden Helfern und der verständigten Bergrettung unterstützt. Der Verschüttete wurde nach seiner Bergung längere Zeit reanimiert. Die Reanimationsmaßnahmen blieben leider erfolglos. Quelle: Polizeiinspektion Au",
+      "valid_time": true,
+      "images": [
+        {
+          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_9527_000.jpg"
+        }
+      ],
+      "date": "2019-01-06T14:30:00+01:00",
+      "reported": {
+        "date": "2019-01-08T14:57:30+01:00",
+        "name": "A. Pecl / LWD Vorarlberg",
+        "email": "andreas.pecl@lwz-vorarlberg.at"
+      },
+      "involved": {
+        "dead": 1,
+        "injured": 0,
+        "uninjured": 1,
+        "sweeped": 1,
+        "buried_partial": 0,
+        "buried_total": 1,
+        "equipment": {
+          "standard": {
+            "id": 1,
+            "text": "yes"
+          },
+          "lvs": {
+            "id": 1,
+            "text": "yes"
+          },
+          "airbag": {
+            "id": 2,
+            "text": "some"
+          }
+        },
+        "ascent_descent": {
+          "id": 2,
+          "text": "descent"
+        }
+      },
+      "danger": {
+        "rating": {
+          "id": 3,
+          "level": 3,
+          "text": "considerable"
+        },
+        "problem": {
+          "id": 1,
+          "text": "fresh snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": 100,
+          "width": 47
+        },
+        "breakheight": 60,
+        "type": {
+          "id": 1,
+          "text": "slab"
+        },
+        "size": {
+          "id": 2,
+          "text": "2: medium avalanche"
+        },
+        "release": {
+          "id": 1,
+          "text": "artificial"
+        },
+        "humidity": {
+          "id": 1,
+          "text": "dry"
+        }
+      },
+      "location": {
+        "name": "Schoppernau: Diedamskopf - freier Schiraum",
+        "elevation": 1540,
+        "longitude": 10.02682,
+        "latitude": 47.33229,
+        "slope_angle": 40,
+        "aspect": {
+          "id": 4,
+          "text": "SE"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 2,
+          "text": "Vorarlberg"
+        },
+        "subregion": {
+          "id": 82,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "comments_en": "During the last run on the blue-marked piste 20, two skiers equipped with emergency gear stopped at the edge of the piste in the Mitteldiedamskopf-Alpe area. The 26-year-old left the marked piste and ventured into the backcountry. Immediately afterward, a slab avalanche broke loose, sweeping him away and burying him completely. His companion, who had remained on the marked piste, skied down the avalanche debris and, using surface searching, located her companion's legs/ski boots protruding from the snow. She called for help and immediately began digging the buried man out. She was assisted by arriving helpers and the mountain rescue team. After being rescued, the buried man was given CPR for an extended period. Unfortunately, the resuscitation efforts were unsuccessful. Source: Au Police Inspectorate"
+    },
+    "linked_profiles": [
+      {
+        "id": 8920,
+        "date": "2019-01-07 11:15:00",
+        "dist_km": "0.105",
+        "elevation": 1595,
+        "latitude": 47.33194,
+        "longitude": 10.02811,
+        "url": "https://lawis.at/lawis_api/v2_3/files/profiles/snowprofile_8920.png?v=1",
+        "local_path": "profile_images/snowprofile_8920.png",
+        "location": "Schoppernau / Diedamskopf",
+        "ort": "Schoppernau / Diedamskopf",
+        "seehoehe": 1595,
+        "slope": 39,
+        "neigung": 39,
+        "hangneigung": 39,
+        "aspect": 4,
+        "exposition": 4,
+        "exposition_id": 4,
+        "comments": "ECTN 23@80.0cm: Teilbruch (N)",
+        "comments_en": "ECTN 23@80.0cm: Partial fraction (N)",
+        "stability_tests": [
+          {
+            "type": {
+              "text": "ECT"
+            },
+            "step": 23,
+            "height": 80,
+            "result": {
+              "text": "no propagation (N)"
+            }
+          }
+        ]
+      }
+    ],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2019-01/2019-01-06.pdf"
+  },
+  {
     "id": 9678,
     "date": "2019-01-31 10:00:00",
     "location": "Krinnenspitze",
@@ -308,103 +552,6 @@
     "pdf_path": "incident_bulletins/allgau-alps-east/2019-03/2019-03-21.pdf"
   },
   {
-    "id": 9470,
-    "date": "2018-12-09 15:15:00",
-    "location": "Kemptner Scharte",
-    "regionId": 2,
-    "subregionId": 82,
-    "lat": 47.29759,
-    "lon": 10.19694,
-    "url": "https://lawis.at/incident/9470",
-    "details": {
-      "id": 9470,
-      "comments": "Zwei junge Männer wollten bei Schneetreiben und schlechter Sicht zu Fuß vom Wildental aus über die Kemptner Scharte Richtung Mindelheimer Hütte. Kurz vor der Kemptner Scharte löste sich ein Schneebrett und riss beide Männer (23 und 18 Jahre alt) ca. 200 m mit. Einer konnte sich selbst aus dem Schnee befreien und half dann seinem halb verschütteten Kollegen aus den Schneemassen. Er versorgte den am Kopf und Schienbein blutenden Kollegen und setzte einen Notruf ab. Der 23 Jährige erlitt ebenfalls Abschürfungen, Prellungen und Verletzungen an der Schulter. Die beiden Männer wurden trotz widriger Witterungsbedingungen mit dem Hubschrauber geborgen und dann mit der Rettung ins Krankenhaus nach Immenstadt gebracht.",
-      "valid_time": true,
-      "date": "2018-12-09T15:15:00+01:00",
-      "reported": {
-        "date": "2018-12-10T08:44:40+01:00",
-        "name": "Andreas Pecl LWD Vorarlberg",
-        "email": null
-      },
-      "involved": {
-        "dead": 0,
-        "injured": 2,
-        "uninjured": 0,
-        "sweeped": 2,
-        "buried_partial": 2,
-        "buried_total": 0,
-        "equipment": {
-          "standard": {
-            "id": 2,
-            "text": "no"
-          }
-        },
-        "ascent_descent": {
-          "id": 1,
-          "text": "ascent"
-        }
-      },
-      "danger": {
-        "rating": {
-          "id": 3,
-          "level": 3,
-          "text": "considerable"
-        },
-        "problem": {
-          "id": 2,
-          "text": "wind-drifted snow"
-        }
-      },
-      "avalanche": {
-        "extent": {
-          "length": null,
-          "width": null
-        },
-        "breakheight": null,
-        "type": {
-          "id": 1,
-          "text": "slab"
-        },
-        "size": {
-          "id": 6,
-          "text": "unknown"
-        },
-        "release": {
-          "id": 0,
-          "text": "unknown"
-        }
-      },
-      "location": {
-        "name": "Kemptner Scharte",
-        "elevation": 2080,
-        "longitude": 10.19694,
-        "latitude": 47.29759,
-        "slope_angle": 40,
-        "aspect": {
-          "id": 1,
-          "text": "N"
-        },
-        "country": {
-          "id": 1,
-          "code": "AT",
-          "text": "Österreich"
-        },
-        "region": {
-          "id": 2,
-          "text": "Vorarlberg"
-        },
-        "subregion": {
-          "id": 82,
-          "text": "Allgäuer Alpen"
-        }
-      },
-      "images": [],
-      "comments_en": "Two young men set out on foot from Wildental towards the Mindelheimer Hütte via the Kemptner Scharte pass in heavy snow and poor visibility. Shortly before reaching the pass, an avalanche broke loose and swept both men (aged 23 and 18) approximately 200 meters down the mountain. One of them managed to free himself from the snow and then helped his companion, who was partially buried, out of the snow. He tended to his companion, who was bleeding from the head and shin, and called for help. The 23-year-old also suffered abrasions, contusions, and a shoulder injury. Despite the adverse weather conditions, both men were rescued by helicopter and then transported by ambulance to the hospital in Immenstadt."
-    },
-    "linked_profiles": [],
-    "pdf_path": "incident_bulletins/allgau-alps-east/2018-12/2018-12-09.pdf"
-  },
-  {
     "id": 9760,
     "date": "2019-05-17 16:00:00",
     "location": "Großer Widderstein / Karlstor",
@@ -508,153 +655,6 @@
     },
     "linked_profiles": [],
     "pdf_path": "pdfs/allgau-alps-central/2019-05-17.pdf"
-  },
-  {
-    "id": 9527,
-    "date": "2019-01-06 14:30:00",
-    "location": "Schoppernau: Diedamskopf - freier Schiraum",
-    "regionId": 2,
-    "subregionId": 82,
-    "lat": 47.33229,
-    "lon": 10.02682,
-    "url": "https://lawis.at/incident/9527",
-    "details": {
-      "id": 9527,
-      "comments": "Im Zuge der letzten Abfahrt auf der blau markierten Piste 20 blieben zwei mit Notfallausrüstung ausgestattete Schifahrer im Bereich Mitteldiedamskopf-Alpe am Pistenrand stehen. Der 26-Jährige verließ die Piste und begab sich in den freien Schiraum. Unmittelbar danach löste sich ein Schneebrett, welches ihn mitriss und ganz verschüttete. Seine Begleiterin, welche auf der gesicherten Piste stehengeblieben war, fuhr daraufhin auf dem Lawinenkegel ab und konnte mittels Oberflächensuche die aus dem Schnee ragenden Beine/Schischuhe ihres Begleiters ausmachen. Sie setzte einen Notruf ab und begann unverzüglich, den verschütteten Mann freizuschaufeln. Dabei wurde sie von eintreffenden Helfern und der verständigten Bergrettung unterstützt. Der Verschüttete wurde nach seiner Bergung längere Zeit reanimiert. Die Reanimationsmaßnahmen blieben leider erfolglos. Quelle: Polizeiinspektion Au",
-      "valid_time": true,
-      "images": [
-        {
-          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_9527_000.jpg"
-        }
-      ],
-      "date": "2019-01-06T14:30:00+01:00",
-      "reported": {
-        "date": "2019-01-08T14:57:30+01:00",
-        "name": "A. Pecl / LWD Vorarlberg",
-        "email": "andreas.pecl@lwz-vorarlberg.at"
-      },
-      "involved": {
-        "dead": 1,
-        "injured": 0,
-        "uninjured": 1,
-        "sweeped": 1,
-        "buried_partial": 0,
-        "buried_total": 1,
-        "equipment": {
-          "standard": {
-            "id": 1,
-            "text": "yes"
-          },
-          "lvs": {
-            "id": 1,
-            "text": "yes"
-          },
-          "airbag": {
-            "id": 2,
-            "text": "some"
-          }
-        },
-        "ascent_descent": {
-          "id": 2,
-          "text": "descent"
-        }
-      },
-      "danger": {
-        "rating": {
-          "id": 3,
-          "level": 3,
-          "text": "considerable"
-        },
-        "problem": {
-          "id": 1,
-          "text": "fresh snow"
-        }
-      },
-      "avalanche": {
-        "extent": {
-          "length": 100,
-          "width": 47
-        },
-        "breakheight": 60,
-        "type": {
-          "id": 1,
-          "text": "slab"
-        },
-        "size": {
-          "id": 2,
-          "text": "2: medium avalanche"
-        },
-        "release": {
-          "id": 1,
-          "text": "artificial"
-        },
-        "humidity": {
-          "id": 1,
-          "text": "dry"
-        }
-      },
-      "location": {
-        "name": "Schoppernau: Diedamskopf - freier Schiraum",
-        "elevation": 1540,
-        "longitude": 10.02682,
-        "latitude": 47.33229,
-        "slope_angle": 40,
-        "aspect": {
-          "id": 4,
-          "text": "SE"
-        },
-        "country": {
-          "id": 1,
-          "code": "AT",
-          "text": "Österreich"
-        },
-        "region": {
-          "id": 2,
-          "text": "Vorarlberg"
-        },
-        "subregion": {
-          "id": 82,
-          "text": "Allgäuer Alpen"
-        }
-      },
-      "comments_en": "During the last run on the blue-marked piste 20, two skiers equipped with emergency gear stopped at the edge of the piste in the Mitteldiedamskopf-Alpe area. The 26-year-old left the marked piste and ventured into the backcountry. Immediately afterward, a slab avalanche broke loose, sweeping him away and burying him completely. His companion, who had remained on the marked piste, skied down the avalanche debris and, using surface searching, located her companion's legs/ski boots protruding from the snow. She called for help and immediately began digging the buried man out. She was assisted by arriving helpers and the mountain rescue team. After being rescued, the buried man was given CPR for an extended period. Unfortunately, the resuscitation efforts were unsuccessful. Source: Au Police Inspectorate"
-    },
-    "linked_profiles": [
-      {
-        "id": 8920,
-        "date": "2019-01-07 11:15:00",
-        "dist_km": "0.105",
-        "elevation": 1595,
-        "latitude": 47.33194,
-        "longitude": 10.02811,
-        "url": "https://lawis.at/lawis_api/v2_3/files/profiles/snowprofile_8920.png?v=1",
-        "local_path": "profile_images/snowprofile_8920.png",
-        "location": "Schoppernau / Diedamskopf",
-        "ort": "Schoppernau / Diedamskopf",
-        "seehoehe": 1595,
-        "slope": 39,
-        "neigung": 39,
-        "hangneigung": 39,
-        "aspect": 4,
-        "exposition": 4,
-        "exposition_id": 4,
-        "comments": "ECTN 23@80.0cm: Teilbruch (N)",
-        "comments_en": "ECTN 23@80.0cm: Partial fraction (N)",
-        "stability_tests": [
-          {
-            "type": {
-              "text": "ECT"
-            },
-            "step": 23,
-            "height": 80,
-            "result": {
-              "text": "no propagation (N)"
-            }
-          }
-        ]
-      }
-    ],
-    "pdf_path": "incident_bulletins/allgau-alps-east/2019-01/2019-01-06.pdf"
   },
   {
     "id": 9787,
@@ -1420,48 +1420,64 @@
     "pdf_path": "incident_bulletins/allgau-alps-east/2023-02/2023-02-05.pdf"
   },
   {
-    "id": 10796,
-    "date": "2024-01-14 13:25:00",
-    "location": "Nesselwängler Scharte",
-    "regionId": 1,
-    "subregionId": 158,
-    "lat": 47.50441,
-    "lon": 10.62584,
-    "url": "https://lawis.at/incident/10796",
+    "id": 10770,
+    "date": "2024-01-09 10:50:00",
+    "location": "Hirschegg",
+    "regionId": 2,
+    "subregionId": 82,
+    "lat": 47.33263,
+    "lon": 10.06974,
+    "url": "https://lawis.at/incident/10770",
     "details": {
-      "id": 10796,
-      "comments": "Koordinaten nicht verifiziert",
+      "id": 10770,
+      "comments": "Zwei Skifahrer fuhren einzeln in den Nordwest-Hang des Steinmandl ein wobei durch den vorausfahrenden eine kleines Schneebrett ausgelöst wurde. Anhand der Spurenlage dürfte der vorausfahrende Skifahrer ca. 30 Meter mitgerissen, jedoch nicht verschüttet worden sein. Die beiden Skifahrer fuhren anschließend Richtung Gerachsattel ab. Einsatzmeldung durch einen Zeugen, welcher dies vom Hählekopf aus beobachtete und eine Person als verschüttet glaubte.",
       "not_buried": 1,
       "valid_time": true,
-      "date": "2024-01-14T13:25:00+01:00",
+      "images": [
+        {
+          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_10770_000.jpg"
+        },
+        {
+          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_10770_001.jpg"
+        }
+      ],
+      "date": "2024-01-09T10:50:00+01:00",
       "reported": {
-        "date": "2024-01-15T17:16:13+01:00",
-        "name": "LWD Tirol",
-        "email": "lawine@tirol.gv.at"
+        "date": "2024-01-09T16:30:53+01:00",
+        "name": "David Kögler / Christl Kohler (LAKOM / Alpinpolizei)",
+        "email": "david.koegler@polizei.gv.at"
       },
       "involved": {
         "dead": 0,
-        "injured": 1,
-        "uninjured": 0,
+        "injured": 0,
+        "uninjured": 2,
         "sweeped": 1,
         "buried_partial": 0,
         "buried_total": 0,
         "equipment": {
+          "standard": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "lvs": {
+            "id": 0,
+            "text": "unknown"
+          },
           "airbag": {
-            "id": 3,
-            "text": "none"
+            "id": 0,
+            "text": "unknown"
           }
         },
         "ascent_descent": {
-          "id": 1,
-          "text": "ascent"
+          "id": 2,
+          "text": "descent"
         }
       },
       "danger": {
         "rating": {
-          "id": 2,
-          "level": 2,
-          "text": "moderate"
+          "id": 3,
+          "level": 3,
+          "text": "considerable"
         },
         "problem": {
           "id": 2,
@@ -1470,17 +1486,17 @@
       },
       "avalanche": {
         "extent": {
-          "length": null,
-          "width": 50
+          "length": 120,
+          "width": 20
         },
-        "breakheight": null,
+        "breakheight": 15,
         "type": {
           "id": 1,
           "text": "slab"
         },
         "size": {
-          "id": 6,
-          "text": "unknown"
+          "id": 1,
+          "text": "1: small avalanche"
         },
         "release": {
           "id": 1,
@@ -1492,12 +1508,14 @@
         }
       },
       "location": {
-        "name": "Nesselwängler Scharte",
-        "longitude": 10.62584,
-        "latitude": 47.50441,
+        "name": "Hirschegg",
+        "elevation": 1960,
+        "longitude": 10.06974,
+        "latitude": 47.33263,
+        "slope_angle": 36,
         "aspect": {
-          "id": 1,
-          "text": "N"
+          "id": 8,
+          "text": "NW"
         },
         "country": {
           "id": 1,
@@ -1505,19 +1523,52 @@
           "text": "Österreich"
         },
         "region": {
-          "id": 1,
-          "text": "Tirol"
+          "id": 2,
+          "text": "Vorarlberg"
         },
         "subregion": {
-          "id": 158,
+          "id": 82,
           "text": "Allgäuer Alpen"
         }
       },
-      "images": [],
-      "comments_en": "Coordinates not verified"
+      "comments_en": "Two skiers were skiing individually down the northwest-facing slope of the Steinmandl when the skier in front triggered a small avalanche. Based on the tracks, the skier in front was likely carried approximately 30 meters but not buried. The two skiers then continued skiing towards the Gerachsattel. A witness, who observed this from the Hählekopf and believed one person was buried, reported the incident to the emergency services."
     },
-    "linked_profiles": [],
-    "pdf_path": "incident_bulletins/allgau-alps-east/2024-01/2024-01-14.pdf"
+    "linked_profiles": [
+      {
+        "id": 20727,
+        "date": "2024-01-09 11:50:00",
+        "dist_km": "0.047",
+        "elevation": 1960,
+        "latitude": 47.33304,
+        "longitude": 10.06957,
+        "url": "https://lawis.at/lawis_api/v2_3/files/profiles/snowprofile_20727.png?v=2",
+        "local_path": "profile_images/snowprofile_20727.png",
+        "location": "Steinmandl",
+        "ort": "Steinmandl",
+        "seehoehe": 1960,
+        "slope": 37,
+        "neigung": 37,
+        "hangneigung": 37,
+        "aspect": 8,
+        "exposition": 8,
+        "exposition_id": 8,
+        "comments": "Schneeprofilaufnahme im Zuge eines Lawineneinsatzes an der Nordwest-Seite des Steinmandl, ca. 50 Meter unterhalb des Gipfels. Schneebrett wurde durch einen Skifahrer ausgelöst welcher ca. 30 Meter mitgerissen wurde und anschließend weiter fuhr. Meldung durch Zeugen im Bereich Hählekopf. \n\nECTN 7@70.0cm: Teilbruch (N)\n\nAuffallend starke Unterschiede der Mächtigkeit der Schneedecke in diesem Hang aufgrund vorangegangener Verfrachtungen",
+        "comments_en": "Snow profile taken during an avalanche rescue operation on the northwest side of the Steinmandl, approximately 50 meters below the summit. The avalanche was triggered by a skier who was carried approximately 30 meters and then continued skiing. The incident was reported by witnesses in the Hählekopf area.\n\nECTN 7@70.0cm: Partial fracture (N)\n\nStrikingly large variations in snowpack thickness on this slope are evident due to previous drifting.",
+        "stability_tests": [
+          {
+            "type": {
+              "text": "ECT"
+            },
+            "step": 7,
+            "height": 70,
+            "result": {
+              "text": "no propagation (N)"
+            }
+          }
+        ]
+      }
+    ],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2024-01/2024-01-09.pdf"
   },
   {
     "id": 10797,
@@ -1708,64 +1759,48 @@
     "pdf_path": "incident_bulletins/allgau-alps-east/2024-01/2024-01-14.pdf"
   },
   {
-    "id": 10770,
-    "date": "2024-01-09 10:50:00",
-    "location": "Hirschegg",
-    "regionId": 2,
-    "subregionId": 82,
-    "lat": 47.33263,
-    "lon": 10.06974,
-    "url": "https://lawis.at/incident/10770",
+    "id": 10796,
+    "date": "2024-01-14 13:25:00",
+    "location": "Nesselwängler Scharte",
+    "regionId": 1,
+    "subregionId": 158,
+    "lat": 47.50441,
+    "lon": 10.62584,
+    "url": "https://lawis.at/incident/10796",
     "details": {
-      "id": 10770,
-      "comments": "Zwei Skifahrer fuhren einzeln in den Nordwest-Hang des Steinmandl ein wobei durch den vorausfahrenden eine kleines Schneebrett ausgelöst wurde. Anhand der Spurenlage dürfte der vorausfahrende Skifahrer ca. 30 Meter mitgerissen, jedoch nicht verschüttet worden sein. Die beiden Skifahrer fuhren anschließend Richtung Gerachsattel ab. Einsatzmeldung durch einen Zeugen, welcher dies vom Hählekopf aus beobachtete und eine Person als verschüttet glaubte.",
+      "id": 10796,
+      "comments": "Koordinaten nicht verifiziert",
       "not_buried": 1,
       "valid_time": true,
-      "images": [
-        {
-          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_10770_000.jpg"
-        },
-        {
-          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_10770_001.jpg"
-        }
-      ],
-      "date": "2024-01-09T10:50:00+01:00",
+      "date": "2024-01-14T13:25:00+01:00",
       "reported": {
-        "date": "2024-01-09T16:30:53+01:00",
-        "name": "David Kögler / Christl Kohler (LAKOM / Alpinpolizei)",
-        "email": "david.koegler@polizei.gv.at"
+        "date": "2024-01-15T17:16:13+01:00",
+        "name": "LWD Tirol",
+        "email": "lawine@tirol.gv.at"
       },
       "involved": {
         "dead": 0,
-        "injured": 0,
-        "uninjured": 2,
+        "injured": 1,
+        "uninjured": 0,
         "sweeped": 1,
         "buried_partial": 0,
         "buried_total": 0,
         "equipment": {
-          "standard": {
-            "id": 0,
-            "text": "unknown"
-          },
-          "lvs": {
-            "id": 0,
-            "text": "unknown"
-          },
           "airbag": {
-            "id": 0,
-            "text": "unknown"
+            "id": 3,
+            "text": "none"
           }
         },
         "ascent_descent": {
-          "id": 2,
-          "text": "descent"
+          "id": 1,
+          "text": "ascent"
         }
       },
       "danger": {
         "rating": {
-          "id": 3,
-          "level": 3,
-          "text": "considerable"
+          "id": 2,
+          "level": 2,
+          "text": "moderate"
         },
         "problem": {
           "id": 2,
@@ -1774,17 +1809,17 @@
       },
       "avalanche": {
         "extent": {
-          "length": 120,
-          "width": 20
+          "length": null,
+          "width": 50
         },
-        "breakheight": 15,
+        "breakheight": null,
         "type": {
           "id": 1,
           "text": "slab"
         },
         "size": {
-          "id": 1,
-          "text": "1: small avalanche"
+          "id": 6,
+          "text": "unknown"
         },
         "release": {
           "id": 1,
@@ -1796,14 +1831,12 @@
         }
       },
       "location": {
-        "name": "Hirschegg",
-        "elevation": 1960,
-        "longitude": 10.06974,
-        "latitude": 47.33263,
-        "slope_angle": 36,
+        "name": "Nesselwängler Scharte",
+        "longitude": 10.62584,
+        "latitude": 47.50441,
         "aspect": {
-          "id": 8,
-          "text": "NW"
+          "id": 1,
+          "text": "N"
         },
         "country": {
           "id": 1,
@@ -1811,52 +1844,19 @@
           "text": "Österreich"
         },
         "region": {
-          "id": 2,
-          "text": "Vorarlberg"
+          "id": 1,
+          "text": "Tirol"
         },
         "subregion": {
-          "id": 82,
+          "id": 158,
           "text": "Allgäuer Alpen"
         }
       },
-      "comments_en": "Two skiers were skiing individually down the northwest-facing slope of the Steinmandl when the skier in front triggered a small avalanche. Based on the tracks, the skier in front was likely carried approximately 30 meters but not buried. The two skiers then continued skiing towards the Gerachsattel. A witness, who observed this from the Hählekopf and believed one person was buried, reported the incident to the emergency services."
+      "images": [],
+      "comments_en": "Coordinates not verified"
     },
-    "linked_profiles": [
-      {
-        "id": 20727,
-        "date": "2024-01-09 11:50:00",
-        "dist_km": "0.047",
-        "elevation": 1960,
-        "latitude": 47.33304,
-        "longitude": 10.06957,
-        "url": "https://lawis.at/lawis_api/v2_3/files/profiles/snowprofile_20727.png?v=2",
-        "local_path": "profile_images/snowprofile_20727.png",
-        "location": "Steinmandl",
-        "ort": "Steinmandl",
-        "seehoehe": 1960,
-        "slope": 37,
-        "neigung": 37,
-        "hangneigung": 37,
-        "aspect": 8,
-        "exposition": 8,
-        "exposition_id": 8,
-        "comments": "Schneeprofilaufnahme im Zuge eines Lawineneinsatzes an der Nordwest-Seite des Steinmandl, ca. 50 Meter unterhalb des Gipfels. Schneebrett wurde durch einen Skifahrer ausgelöst welcher ca. 30 Meter mitgerissen wurde und anschließend weiter fuhr. Meldung durch Zeugen im Bereich Hählekopf. \n\nECTN 7@70.0cm: Teilbruch (N)\n\nAuffallend starke Unterschiede der Mächtigkeit der Schneedecke in diesem Hang aufgrund vorangegangener Verfrachtungen",
-        "comments_en": "Snow profile taken during an avalanche rescue operation on the northwest side of the Steinmandl, approximately 50 meters below the summit. The avalanche was triggered by a skier who was carried approximately 30 meters and then continued skiing. The incident was reported by witnesses in the Hählekopf area.\n\nECTN 7@70.0cm: Partial fracture (N)\n\nStrikingly large variations in snowpack thickness on this slope are evident due to previous drifting.",
-        "stability_tests": [
-          {
-            "type": {
-              "text": "ECT"
-            },
-            "step": 7,
-            "height": 70,
-            "result": {
-              "text": "no propagation (N)"
-            }
-          }
-        ]
-      }
-    ],
-    "pdf_path": "incident_bulletins/allgau-alps-east/2024-01/2024-01-09.pdf"
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2024-01/2024-01-14.pdf"
   },
   {
     "id": 10872,
@@ -2299,5 +2299,1055 @@
       }
     ],
     "pdf_path": "incident_bulletins/allgau-alps-central/2024-12/2024-12-15.pdf"
+  },
+  {
+    "id": 11244,
+    "date": "2026-01-11 10:16:00",
+    "location": "Bergsee Hahnenkamm",
+    "regionId": 1,
+    "subregionId": 158,
+    "lat": 47.47217,
+    "lon": 10.64533,
+    "url": "https://lawis.at/incident/11244",
+    "details": {
+      "id": 11244,
+      "comments": "3 Personen beteiligt. Skifahrer 1 löst aus, lawine erwischt Skifahrer 2 und 3. 3 wird teilverschüttet, konnte sich aber selbst befreien",
+      "not_buried": 1,
+      "valid_time": true,
+      "date": "2026-01-11T10:16:00+01:00",
+      "reported": {
+        "date": "2026-01-13T12:02:13+01:00",
+        "name": "LWD-Tirol",
+        "email": "lawine@tirol.gv.at"
+      },
+      "involved": {
+        "dead": 0,
+        "injured": 0,
+        "uninjured": 3,
+        "sweeped": 2,
+        "buried_partial": 1,
+        "buried_total": 0,
+        "equipment": {
+          "standard": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "lvs": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "airbag": {
+            "id": 0,
+            "text": "unknown"
+          }
+        },
+        "ascent_descent": {
+          "id": 2,
+          "text": "descent"
+        }
+      },
+      "danger": {
+        "rating": {
+          "id": 4,
+          "level": 4,
+          "text": "high"
+        },
+        "problem": {
+          "id": 3,
+          "text": "old snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": 10,
+          "width": 20
+        },
+        "breakheight": null,
+        "type": {
+          "id": 1,
+          "text": "slab"
+        },
+        "size": {
+          "id": 1,
+          "text": "1: small avalanche"
+        },
+        "release": {
+          "id": 1,
+          "text": "artificial"
+        },
+        "humidity": {
+          "id": 1,
+          "text": "dry"
+        }
+      },
+      "location": {
+        "name": "Bergsee Hahnenkamm",
+        "elevation": 1765,
+        "longitude": 10.64533,
+        "latitude": 47.47217,
+        "slope_angle": 35,
+        "aspect": {
+          "id": 1,
+          "text": "N"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 1,
+          "text": "Tirol"
+        },
+        "subregion": {
+          "id": 158,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "images": [],
+      "comments_en": "Three people involved. Skier 1 triggered the avalanche, catching skiers 2 and 3. Skier 3 was partially buried but was able to free himself."
+    },
+    "pdf_path": "incident_bulletins/allgau-alps-central/2026-01/2026-01-11.pdf",
+    "linked_profiles": [],
+    "avalancheReportId": "cdf261e9-7999-4afb-901c-7a938861e1dd",
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "elevation": null,
+    "incline": null,
+    "aspect": null
+  },
+  {
+    "id": 11243,
+    "date": "2026-01-11 10:30:00",
+    "location": "Südlicher Rücken Hahnenkamm",
+    "regionId": 1,
+    "subregionId": 158,
+    "lat": 47.47613,
+    "lon": 10.64203,
+    "url": "https://lawis.at/incident/11243",
+    "details": {
+      "id": 11243,
+      "valid_time": true,
+      "date": "2026-01-11T10:30:00+01:00",
+      "reported": {
+        "date": "2026-01-13T11:39:48+01:00",
+        "name": "LWD-Tirol",
+        "email": "lawine@tirol.gv.at"
+      },
+      "involved": {
+        "dead": null,
+        "injured": null,
+        "uninjured": null,
+        "sweeped": null,
+        "buried_partial": null,
+        "buried_total": null,
+        "equipment": []
+      },
+      "danger": {
+        "rating": {
+          "id": null,
+          "level": null,
+          "text": null
+        },
+        "problem": {
+          "id": null,
+          "text": null
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": 20,
+          "width": 5
+        },
+        "breakheight": null,
+        "type": {
+          "id": 4,
+          "text": "unknown"
+        },
+        "size": {
+          "id": 1,
+          "text": "1: small avalanche"
+        },
+        "humidity": {
+          "id": 1,
+          "text": "dry"
+        }
+      },
+      "location": {
+        "name": "Südlicher Rücken Hahnenkamm",
+        "elevation": 1800,
+        "longitude": 10.64203,
+        "latitude": 47.47613,
+        "slope_angle": 35,
+        "aspect": {
+          "id": 3,
+          "text": "E"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 1,
+          "text": "Tirol"
+        },
+        "subregion": {
+          "id": 158,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "images": [],
+      "comments_en": null
+    },
+    "pdf_path": "incident_bulletins/allgau-alps-central/2026-01/2026-01-11.pdf",
+    "linked_profiles": [],
+    "avalancheReportId": "43a3713a-0760-4924-aba2-49eb1dfec446",
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "elevation": 1845,
+    "incline": 35,
+    "aspect": "E"
+  },
+  {
+    "id": 11221,
+    "date": "2026-01-11 11:38:00",
+    "location": "\"Ifen-Kellerloch\" - freier Schiraum",
+    "regionId": 2,
+    "subregionId": 82,
+    "lat": 47.35163,
+    "lon": 10.12298,
+    "url": "https://lawis.at/incident/11221",
+    "details": {
+      "id": 11221,
+      "comments": "Auslösung lt. Polizei durch zwei Wintersportler - nähere Infos folgen!",
+      "valid_time": true,
+      "images": [
+        {
+          "url": "https://lawis.at/lawis_api/v2_3/files/incidents/incident_11221_000.jpg",
+          "local_path": "incident_images/11221/incident_11221_000.jpg"
+        }
+      ],
+      "date": "2026-01-11T11:38:00+01:00",
+      "reported": {
+        "date": "2026-01-12T13:17:26+01:00",
+        "name": "A. Pecl / LWD Vorarlberg",
+        "email": "andreas.pecl@lwz-vorarlberg.at"
+      },
+      "involved": {
+        "dead": null,
+        "injured": null,
+        "uninjured": 2,
+        "sweeped": null,
+        "buried_partial": null,
+        "buried_total": null,
+        "equipment": {
+          "standard": {
+            "id": 1,
+            "text": "yes"
+          },
+          "lvs": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "airbag": {
+            "id": 1,
+            "text": "all"
+          }
+        },
+        "ascent_descent": {
+          "id": 2,
+          "text": "descent"
+        }
+      },
+      "danger": {
+        "rating": {
+          "id": 4,
+          "level": 4,
+          "text": "high"
+        },
+        "problem": {
+          "id": 2,
+          "text": "wind-drifted snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": 200,
+          "width": 70
+        },
+        "breakheight": 40,
+        "type": {
+          "id": 1,
+          "text": "slab"
+        },
+        "size": {
+          "id": 6,
+          "text": "unknown"
+        },
+        "release": {
+          "id": 1,
+          "text": "artificial"
+        },
+        "humidity": {
+          "id": 1,
+          "text": "dry"
+        }
+      },
+      "location": {
+        "name": "\"Ifen-Kellerloch\" - freier Schiraum",
+        "elevation": 1700,
+        "longitude": 10.12298,
+        "latitude": 47.35163,
+        "slope_angle": 30,
+        "aspect": {
+          "id": 2,
+          "text": "NE"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 2,
+          "text": "Vorarlberg"
+        },
+        "subregion": {
+          "id": 82,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "comments_en": "According to police, the incident was triggered by two winter sports enthusiasts - more information to follow!",
+      "attachments": [
+        {
+          "id": "b4eaecd5-4632-419e-9a33-18f3eeb6414c",
+          "dateAdded": "2026-01-12T11:17:02Z",
+          "fileName": "b4eaecd5-4632-419e-9a33-18f3eeb6414c.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-01-12T11:17:02Z",
+          "credit": "",
+          "caption": "",
+          "altText": "",
+          "public": true,
+          "attachmentTags": []
+        }
+      ]
+    },
+    "pdf_path": "incident_bulletins/allgau-alps-central/2026-01/2026-01-11.pdf",
+    "linked_profiles": [
+      {
+        "id": 24410,
+        "date": "2026-01-12 10:45:00",
+        "dist_km": "0.560",
+        "elevation": 1800,
+        "latitude": 47.35351,
+        "longitude": 10.11609,
+        "url": "https://lawis.at/lawis_api/v2_3/files/profiles/snowprofile_24410.png?v=2",
+        "local_path": "profile_images/snowprofile_24410.png",
+        "location": "Riezlern",
+        "ort": "Riezlern",
+        "seehoehe": 1800,
+        "slope": 35,
+        "neigung": 35,
+        "hangneigung": 35,
+        "aspect": 1,
+        "exposition": 1,
+        "exposition_id": 1,
+        "comments": "Profil im Bereich der Anrisskante einer mittelgroßen Lawine vom Vortag - ausgelöst durch einzelnen Skifahrer\n\nECT 31: kein Bruch\nKB 2@60.0cm: Bruch glatt",
+        "comments_en": "Profile in the area of the crown edge of a medium-sized avalanche from the previous day – triggered by a single skier\n\nECT 31: no fracture\nKB 2@60.0cm: smooth fracture",
+        "stability_tests": [
+          {
+            "type": {
+              "text": "ECT"
+            },
+            "step": 31,
+            "height": null,
+            "result": {
+              "text": ""
+            }
+          }
+        ]
+      }
+    ],
+    "avalancheReportId": "d9fb5cfc-357d-49eb-8ee7-0ba9936847fe",
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-08-02",
+    "elevation": 1700,
+    "incline": 30,
+    "aspect": "NE"
+  },
+  {
+    "id": "f84b3bc3-fb85-424e-b2d7-ce439b34ebb5",
+    "avalancheReportId": "f84b3bc3-fb85-424e-b2d7-ce439b34ebb5",
+    "source": "avalanche.report",
+    "date": "2026-02-13 12:00:00",
+    "location": "Portlahorn / Sünserjoch, Damüls / Bregenzerwaldgebirge",
+    "avalancheRegion": "AT-08-01",
+    "lat": 47.29435,
+    "lon": 9.84892,
+    "elevation": 1930,
+    "incline": 35,
+    "aspect": "NE",
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-02-14T15:20:03Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [
+        {
+          "id": "0f1ce0b6-56b1-4f5e-b048-714ff61f7a23",
+          "dateAdded": "2026-02-14T15:20:03Z",
+          "fileName": "0f1ce0b6-56b1-4f5e-b048-714ff61f7a23.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-02-14T15:20:03Z",
+          "credit": "",
+          "caption": "",
+          "altText": "",
+          "public": true,
+          "attachmentTags": []
+        },
+        {
+          "id": "4f93c94a-b803-4539-8fda-13ea2e3582ae",
+          "dateAdded": "2026-02-14T15:20:03Z",
+          "fileName": "4f93c94a-b803-4539-8fda-13ea2e3582ae.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-02-14T15:20:03Z",
+          "credit": "",
+          "caption": "",
+          "altText": "",
+          "public": true,
+          "attachmentTags": []
+        }
+      ],
+      "avalanche": {
+        "size": "medium",
+        "type": "slab",
+        "trigger": "person",
+        "remoteTriggering": null,
+        "slabWidth": 113,
+        "crownDepthAvg": null,
+        "dangerRating": "moderate",
+        "problems": [
+          {
+            "problemType": "wind_slab"
+          }
+        ],
+        "relevantProblem": "wind_slab",
+        "startZoneAspect": "NE",
+        "startZoneElevation": 1930,
+        "startZoneIncline": 35
+      },
+      "involved": {
+        "numberOfGroups": 0,
+        "numberInvolved": 3,
+        "incidentActivity": [],
+        "incidentTerrainType": [],
+        "fatalities": 0,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 3,
+        "caughtOnly": 1,
+        "fullyBuried": 0,
+        "partlyBuriedHeadCovered": 0,
+        "partlyBuriedHeadUncovered": 0,
+        "partlyBuried": 1
+      },
+      "personInvolvement": "Yes",
+      "reportStatus": "Verified"
+    },
+    "linked_profiles": []
+  },
+  {
+    "id": "84ccd524-26d3-4e15-8983-b5251497edfe",
+    "avalancheReportId": "84ccd524-26d3-4e15-8983-b5251497edfe",
+    "source": "avalanche.report",
+    "date": "2026-03-28 10:44:00",
+    "location": "Schochenspitze",
+    "avalancheRegion": "AT-07-01",
+    "lat": 47.4535,
+    "lon": 10.525,
+    "elevation": null,
+    "incline": null,
+    "aspect": null,
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-07-26T11:14:11Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [],
+      "avalanche": {
+        "size": "medium",
+        "type": "unknown",
+        "trigger": "natural",
+        "remoteTriggering": "No",
+        "slabWidth": null,
+        "crownDepthAvg": null,
+        "dangerRating": null,
+        "problems": [
+          {}
+        ],
+        "relevantProblem": null,
+        "startZoneAspect": null,
+        "startZoneElevation": null,
+        "startZoneIncline": null
+      },
+      "involved": {
+        "numberInvolved": 0,
+        "incidentActivity": [],
+        "incidentTerrainType": [],
+        "fatalities": 0,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 0,
+        "caughtOnly": 0,
+        "fullyBuried": 0,
+        "partlyBuried": 0
+      },
+      "personInvolvement": "No",
+      "reportStatus": null
+    },
+    "linked_profiles": []
+  },
+  {
+    "id": "e1fef8a7-c77d-422c-8dcf-371609f076dc",
+    "avalancheReportId": "e1fef8a7-c77d-422c-8dcf-371609f076dc",
+    "source": "avalanche.report",
+    "date": "2026-03-28 11:30:00",
+    "location": "Winterstaude / Bregenzerwaldgebirge",
+    "avalancheRegion": "AT-08-01",
+    "lat": 47.39967,
+    "lon": 9.97876,
+    "elevation": 1840,
+    "incline": 40,
+    "aspect": "N",
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-03-29T08:52:00Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [
+        {
+          "id": "c16ddc35-3ba9-4105-ad39-51dbfe6a643e",
+          "dateAdded": "2026-03-29T08:52:00Z",
+          "fileName": "c16ddc35-3ba9-4105-ad39-51dbfe6a643e.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-03-29T08:52:00Z",
+          "credit": "",
+          "caption": "",
+          "altText": "",
+          "public": true,
+          "attachmentTags": []
+        }
+      ],
+      "avalanche": {
+        "size": "medium",
+        "type": "slab",
+        "trigger": "person",
+        "remoteTriggering": null,
+        "slabWidth": 30,
+        "crownDepthAvg": 40,
+        "dangerRating": "considerable",
+        "problems": [
+          {
+            "problemType": "new_snow"
+          }
+        ],
+        "relevantProblem": "new_snow",
+        "startZoneAspect": "N",
+        "startZoneElevation": 1840,
+        "startZoneIncline": 40
+      },
+      "involved": {
+        "numberOfGroups": 0,
+        "numberInvolved": 2,
+        "incidentActivity": [],
+        "incidentTerrainType": [],
+        "fatalities": 1,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 1,
+        "caughtOnly": 1,
+        "fullyBuried": 0,
+        "partlyBuriedHeadCovered": 0,
+        "partlyBuriedHeadUncovered": 0,
+        "partlyBuried": 1
+      },
+      "personInvolvement": "Yes",
+      "reportStatus": "Verified"
+    },
+    "linked_profiles": []
+  },
+  {
+    "id": 11496,
+    "date": "2026-04-03 10:03:00",
+    "location": "Bugschrofen",
+    "regionId": 1,
+    "subregionId": 158,
+    "lat": 47.51854,
+    "lon": 10.63673,
+    "url": "https://lawis.at/incident/11496",
+    "details": {
+      "id": 11496,
+      "valid_time": true,
+      "date": "2026-04-03T10:03:00+02:00",
+      "reported": {
+        "date": "2026-04-08T08:55:28+02:00",
+        "name": "LWD Tirol",
+        "email": "lawine@tirol.gv.at"
+      },
+      "involved": {
+        "dead": 0,
+        "injured": null,
+        "uninjured": 1,
+        "sweeped": null,
+        "buried_partial": null,
+        "buried_total": null,
+        "equipment": []
+      },
+      "danger": {
+        "rating": {
+          "id": 2,
+          "level": 2,
+          "text": "moderate"
+        },
+        "problem": {
+          "id": 1,
+          "text": "fresh snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": 200,
+          "width": 60
+        },
+        "breakheight": 80,
+        "type": {
+          "id": 1,
+          "text": "slab"
+        },
+        "size": {
+          "id": 2,
+          "text": "2: medium avalanche"
+        },
+        "release": {
+          "id": 1,
+          "text": "artificial"
+        }
+      },
+      "location": {
+        "name": "Bugschrofen",
+        "elevation": 1880,
+        "longitude": 10.63673,
+        "latitude": 47.51854,
+        "slope_angle": 40,
+        "aspect": {
+          "id": 8,
+          "text": "NW"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 1,
+          "text": "Tirol"
+        },
+        "subregion": {
+          "id": 158,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "images": [],
+      "comments_en": null
+    },
+    "pdf_path": "incident_bulletins/allgau-alps-west/2026-04/2026-04-03.pdf",
+    "linked_profiles": [],
+    "avalancheReportId": "4385eead-dd3b-4f31-a10e-9ba1280a10fc",
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "elevation": 1880,
+    "incline": 40,
+    "aspect": "NW"
+  },
+  {
+    "id": 11586,
+    "date": "2026-04-03 11:47:00",
+    "location": "Schneid",
+    "regionId": 1,
+    "subregionId": 158,
+    "lat": 47.49483,
+    "lon": 10.645,
+    "url": "https://lawis.at/incident/11586",
+    "details": {
+      "id": 11586,
+      "comments": "Koordinaten nicht verifiziert!",
+      "valid_time": true,
+      "date": "2026-04-03T11:47:00+02:00",
+      "reported": {
+        "date": "2026-04-15T15:11:28+02:00",
+        "name": "LWD Tirol",
+        "email": "lawine@tirol.gv.at"
+      },
+      "involved": {
+        "dead": 0,
+        "injured": 0,
+        "uninjured": 1,
+        "sweeped": null,
+        "buried_partial": null,
+        "buried_total": null,
+        "equipment": {
+          "standard": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "lvs": {
+            "id": 0,
+            "text": "unknown"
+          },
+          "airbag": {
+            "id": 0,
+            "text": "unknown"
+          }
+        },
+        "ascent_descent": {
+          "id": 0,
+          "text": "unknown"
+        }
+      },
+      "danger": {
+        "rating": {
+          "id": 2,
+          "level": 2,
+          "text": "moderate"
+        },
+        "problem": {
+          "id": 1,
+          "text": "fresh snow"
+        }
+      },
+      "avalanche": {
+        "extent": {
+          "length": null,
+          "width": null
+        },
+        "breakheight": null,
+        "type": {
+          "id": 4,
+          "text": "unknown"
+        },
+        "size": {
+          "id": 6,
+          "text": "unknown"
+        },
+        "release": {
+          "id": 1,
+          "text": "artificial"
+        },
+        "humidity": {
+          "id": 0,
+          "text": "unknown"
+        }
+      },
+      "location": {
+        "name": "Schneid",
+        "longitude": 10.645,
+        "latitude": 47.49483,
+        "aspect": {
+          "id": 9,
+          "text": "unknown"
+        },
+        "country": {
+          "id": 1,
+          "code": "AT",
+          "text": "Österreich"
+        },
+        "region": {
+          "id": 1,
+          "text": "Tirol"
+        },
+        "subregion": {
+          "id": 158,
+          "text": "Allgäuer Alpen"
+        }
+      },
+      "images": [],
+      "comments_en": "Coordinates not verified!"
+    },
+    "pdf_path": "incident_bulletins/allgau-alps-west/2026-04/2026-04-03.pdf",
+    "linked_profiles": [],
+    "avalancheReportId": "5b7bfe0e-6425-4f22-9369-391083f2667c",
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "elevation": null,
+    "incline": null,
+    "aspect": null
+  },
+  {
+    "id": "1baf207c-899e-45ea-a266-aaead31c4f42",
+    "avalancheReportId": "1baf207c-899e-45ea-a266-aaead31c4f42",
+    "source": "avalanche.report",
+    "date": "2026-04-18 14:18:00",
+    "location": "Traualpsee",
+    "avalancheRegion": "AT-07-01",
+    "lat": 47.452833,
+    "lon": 10.509833,
+    "elevation": null,
+    "incline": null,
+    "aspect": null,
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-07-26T11:14:11Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [],
+      "avalanche": {
+        "size": "medium",
+        "type": "unknown",
+        "trigger": "unknown",
+        "remoteTriggering": "No",
+        "slabWidth": null,
+        "crownDepthAvg": null,
+        "dangerRating": null,
+        "problems": [
+          {}
+        ],
+        "relevantProblem": null,
+        "startZoneAspect": null,
+        "startZoneElevation": null,
+        "startZoneIncline": null
+      },
+      "involved": {
+        "numberInvolved": 0,
+        "incidentActivity": [],
+        "incidentTerrainType": [],
+        "fatalities": 0,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 0,
+        "caughtOnly": 0,
+        "fullyBuried": 0,
+        "partlyBuried": 0
+      },
+      "personInvolvement": "Unknown",
+      "reportStatus": null
+    },
+    "linked_profiles": []
+  },
+  {
+    "id": "fbdcc947-d2be-49b8-8f4f-4f7c32e8d7fa",
+    "avalancheReportId": "fbdcc947-d2be-49b8-8f4f-4f7c32e8d7fa",
+    "source": "avalanche.report",
+    "date": "2026-12-11 09:00:00",
+    "location": "Bolsterlanger Horn",
+    "avalancheRegion": "DE-BY-11",
+    "lat": 47.461094,
+    "lon": 10.205333,
+    "elevation": 1516,
+    "incline": 35,
+    "aspect": "E",
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-12-22T10:06:43Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [
+        {
+          "id": "10021902-0078-4d3d-aa7e-ffab4c1a87ca",
+          "dateAdded": "2026-12-15T16:49:38.466Z",
+          "fileName": "2026-12-11-ManuelFink.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-12-10T23:00:00.000Z",
+          "credit": "M. Fink",
+          "attachmentCategory": "Snowpack",
+          "public": true
+        },
+        {
+          "id": "c8ac1d7b-5e16-446f-9715-0b45d572ca83",
+          "dateAdded": "2026-12-15T16:49:42.104Z",
+          "fileName": "2026-12-11-MartinFahr.jpeg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-12-10T23:00:00.000Z",
+          "credit": "M. Fahr",
+          "attachmentCategory": "Avalanche",
+          "public": true
+        }
+      ],
+      "avalanche": {
+        "size": "medium",
+        "type": "slab",
+        "trigger": "person",
+        "remoteTriggering": "No",
+        "slabWidth": 230,
+        "crownDepthAvg": 50,
+        "dangerRating": "considerable",
+        "problems": [
+          {
+            "problemType": "new_snow",
+            "aspects": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "elevationLowerBound": "1600"
+          },
+          {
+            "problemType": "gliding_snow",
+            "aspects": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ]
+          }
+        ],
+        "relevantProblem": "persistent_weak_layers",
+        "startZoneAspect": "E",
+        "startZoneElevation": 1516,
+        "startZoneIncline": 35
+      },
+      "involved": {
+        "numberInvolved": 1,
+        "incidentActivity": [
+          "Freeriding"
+        ],
+        "incidentTerrainType": [
+          "FreeTerrain"
+        ],
+        "fatalities": 0,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 0,
+        "caughtOnly": 0,
+        "fullyBuried": 0,
+        "partlyBuried": 1
+      },
+      "personInvolvement": "Yes",
+      "reportStatus": "Verified"
+    },
+    "linked_profiles": [
+      {
+        "id": "DE-BY-11-20261211-38",
+        "date": "2026-12-11 10:51:49",
+        "dist_km": "0.214",
+        "elevation": 1516,
+        "aspect": "NE",
+        "latitude": 47.46061247228914,
+        "longitude": 10.208087159359707,
+        "location": "Horngrat",
+        "ort": "Horngrat",
+        "seehoehe": 1516,
+        "slope": 33,
+        "neigung": 33,
+        "hangneigung": 33,
+        "exposition": 2,
+        "exposition_id": 2,
+        "ectScore": "ECTP1,ECTP11",
+        "stability": "very-poor",
+        "avalancheRegion": "DE-BY-11",
+        "external_url": "https://lawinen.report/profiles",
+        "url": "https://lawinen.report/profiles",
+        "local_path": null
+      }
+    ]
+  },
+  {
+    "id": "60e34931-2923-443c-9b1c-220694d634ca",
+    "avalancheReportId": "60e34931-2923-443c-9b1c-220694d634ca",
+    "source": "avalanche.report",
+    "date": "2026-12-12 10:01:00",
+    "location": "Fellhorn",
+    "avalancheRegion": "DE-BY-12",
+    "lat": 47.338412,
+    "lon": 10.209553,
+    "elevation": 1780,
+    "incline": 37,
+    "aspect": "E",
+    "url": "https://lawinen.report/incidents",
+    "publishedAt": "2026-12-22T10:07:07Z",
+    "details": {
+      "comments": "",
+      "comments_en": null,
+      "images": [],
+      "attachments": [
+        {
+          "id": "156ccfc9-a0a8-4b62-932b-25c1358e2ec3",
+          "dateAdded": "2026-12-15T14:29:37.323Z",
+          "fileName": "2026-12-12-ManuelFink.jpg",
+          "mediaType": "image/jpeg",
+          "dateCreated": "2026-12-11T23:00:00.000Z",
+          "credit": "W. Nowak",
+          "attachmentCategory": "Incident",
+          "attachmentTags": [
+            "Picture"
+          ],
+          "public": true
+        }
+      ],
+      "avalanche": {
+        "size": "medium",
+        "type": "slab",
+        "trigger": "person",
+        "remoteTriggering": "No",
+        "slabWidth": 43,
+        "crownDepthAvg": 80,
+        "dangerRating": "considerable",
+        "problems": [
+          {
+            "problemType": "wind_slab",
+            "aspects": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S"
+            ],
+            "elevationLowerBound": ""
+          },
+          {
+            "problemType": "persistent_weak_layers",
+            "aspects": [
+              "W",
+              "NW",
+              "N",
+              "NE",
+              "E"
+            ]
+          }
+        ],
+        "relevantProblem": "wind_slab",
+        "startZoneAspect": "E",
+        "startZoneElevation": 1780,
+        "startZoneIncline": 37
+      },
+      "involved": {
+        "numberInvolved": 1,
+        "incidentActivity": [
+          "SkiingSnowboarding"
+        ],
+        "incidentTerrainType": [
+          "FreeTerrain"
+        ],
+        "fatalities": 0,
+        "injuredSurvivors": 0,
+        "uninjuredSurvivors": 0,
+        "caughtOnly": 0,
+        "fullyBuried": 0,
+        "partlyBuried": 1
+      },
+      "personInvolvement": "Yes",
+      "reportStatus": "Verified"
+    },
+    "linked_profiles": []
   }
 ]
