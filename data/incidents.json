@@ -2756,7 +2756,8 @@
       "personInvolvement": "Yes",
       "reportStatus": "Verified"
     },
-    "linked_profiles": []
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-west/2026-02/2026-02-13.pdf"
   },
   {
     "id": "84ccd524-26d3-4e15-8983-b5251497edfe",
@@ -2807,7 +2808,8 @@
       "personInvolvement": "No",
       "reportStatus": null
     },
-    "linked_profiles": []
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2026-03/2026-03-28.pdf"
   },
   {
     "id": "e1fef8a7-c77d-422c-8dcf-371609f076dc",
@@ -2876,7 +2878,8 @@
       "personInvolvement": "Yes",
       "reportStatus": "Verified"
     },
-    "linked_profiles": []
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2026-03/2026-03-28.pdf"
   },
   {
     "id": 11496,
@@ -3133,7 +3136,8 @@
       "personInvolvement": "Unknown",
       "reportStatus": null
     },
-    "linked_profiles": []
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-east/2026-04/2026-04-18.pdf"
   },
   {
     "id": "fbdcc947-d2be-49b8-8f4f-4f7c32e8d7fa",
