@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "lastBuild": "2026-12-23T19:28:28.142Z",
+  "lastBuild": "2026-12-23T21:53:37.489Z",
   "builders": {
     "phase1": "parallel",
     "phase2": "profiles",
@@ -10,22 +10,22 @@
     {
       "name": "ensureArchiveDir",
       "status": "ok",
-      "durationSeconds": 0
+      "durationSeconds": 0.001
     },
     {
       "name": "buildWeatherPages",
       "status": "ok",
-      "durationSeconds": 5.635
+      "durationSeconds": 8.389
     },
     {
       "name": "buildPdfArchive",
       "status": "ok",
-      "durationSeconds": 5.464
+      "durationSeconds": 8.367
     },
     {
       "name": "buildIncidentPages",
       "status": "ok",
-      "durationSeconds": 0.462
+      "durationSeconds": 0.484
     },
     {
       "name": "buildSnowDepth",
@@ -35,12 +35,12 @@
     {
       "name": "buildGroundConditions",
       "status": "ok",
-      "durationSeconds": 0.002
+      "durationSeconds": 0.003
     },
     {
       "name": "buildProfilePages",
       "status": "ok",
-      "durationSeconds": 0.011
+      "durationSeconds": 0.01
     },
     {
       "name": "buildArchiveIndex",
@@ -49,5 +49,5 @@
     }
   ],
   "failedBuilders": [],
-  "durationSeconds": 5.648
+  "durationSeconds": 8.401
 }
