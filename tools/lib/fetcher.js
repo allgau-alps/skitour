@@ -153,13 +153,20 @@ async function downloadImageWithRetry(url, destPath, options = {}) {
         } catch (error) {
             lastError = error;
 
+            // Don't retry on 4xx errors (client errors), matching fetchJsonWithRetry.
+            // A 400/404 from a changed endpoint will not fix itself by retrying.
+            if (error.statusCode && error.statusCode >= 400 && error.statusCode < 500) {
+                logger.error(`Client error ${error.statusCode} for ${url}, not retrying`);
+                break;
+            }
+
             if (attempt < config.maxRetries) {
                 logger.warn(`Image download failed for ${url}: ${error.message}, will retry...`);
             }
         }
     }
 
-    logger.error(`Failed to download image after ${config.maxRetries + 1} attempts: ${url}`);
+    logger.error(`Failed to download image: ${url} (${lastError ? lastError.message : 'unknown error'})`);
     return null;
 }
 
@@ -191,7 +198,9 @@ function downloadImageSingle(url, destPath, timeout) {
                 });
             } else {
                 res.resume();
-                reject(new Error(`HTTP ${res.statusCode}`));
+                const error = new Error(`HTTP ${res.statusCode}`);
+                error.statusCode = res.statusCode;
+                reject(error);
             }
         });
 

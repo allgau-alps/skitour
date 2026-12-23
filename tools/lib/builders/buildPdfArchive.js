@@ -4,6 +4,62 @@ const { generateIndexPage } = require('../templates');
 const { formatDate, getMonthName, log } = require('../utils');
 const { REGION_CONFIG, PATHS } = require('../config');
 
+
+/**
+ * Season grouping convention (decided by Lance, 23 Dec 2026):
+ * a ski season spans two calendar years, so months are grouped by season,
+ * not calendar year. Months Jul-Dec belong to the season starting that
+ * year; months Jan-Jun belong to the season that started the previous
+ * year. Example: Dec 2026 and Jan-Apr 2027 are all "2026/27";
+ * Jan-Apr 2026 are "2025/26" (a partial season in this archive).
+ * The cut-over sits in summer, when no bulletins are published here.
+ */
+function seasonForMonth(monthStr) {
+    const year = parseInt(monthStr.substring(0, 4), 10);
+    const month = parseInt(monthStr.substring(5, 7), 10);
+    const startYear = month >= 7 ? year : year - 1;
+    const endShort = String((startYear + 1) % 100).padStart(2, '0');
+    return {
+        id: `${startYear}-${endShort}`,
+        label: `${startYear}/${endShort} season`,
+        startYear
+    };
+}
+
+/** Honest month-range hint for a season card, e.g. "January-April 2026". */
+function monthRangeHint(months) {
+    const sorted = [...months].sort();
+    const short = (m) => getMonthName(m).split(' ')[0];
+    const first = sorted[0];
+    const last = sorted[sorted.length - 1];
+    if (first === last) return getMonthName(first);
+    if (first.substring(0, 4) === last.substring(0, 4)) {
+        return `${short(first)}\u2013${short(last)} ${last.substring(0, 4)}`;
+    }
+    return `${short(first)} ${first.substring(0, 4)} \u2013 ${short(last)} ${last.substring(0, 4)}`;
+}
+
+/**
+ * Deterministic ranking for same-day PDF versions, so the newest version
+ * always wins the card link regardless of directory order:
+ * timestamped update (_YYYYMMDD-HHMM, optionally _vN) > _vN > base file.
+ */
+function versionRank(file) {
+    const ts = file.match(/_(\d{8})-(\d{4})(?:_v(\d+))?\.pdf$/);
+    if (ts) return [2, ts[1] + ts[2], parseInt(ts[3] || '1', 10)];
+    const v = file.match(/_v(\d+)\.pdf$/);
+    if (v) return [1, '', parseInt(v[1], 10)];
+    return [0, '', 0];
+}
+
+function isNewerVersion(candidate, existing) {
+    const a = versionRank(candidate);
+    const b = versionRank(existing);
+    if (a[0] !== b[0]) return a[0] > b[0];
+    if (a[1] !== b[1]) return a[1] > b[1];
+    return a[2] > b[2];
+}
+
 /**
  * Build PDF Archive Hierarchy
  * @returns {void}
@@ -72,11 +128,14 @@ function buildPdfArchive() {
                 }
             }
 
-            allData[regionId][monthStr][dateStr] = {
-                file: file,
-                label: label,
-                class: displayClass
-            };
+            const existing = allData[regionId][monthStr][dateStr];
+            if (!existing || isNewerVersion(file, existing.file)) {
+                allData[regionId][monthStr][dateStr] = {
+                    file: file,
+                    label: label,
+                    class: displayClass
+                };
+            }
         }
     }
 
@@ -86,16 +145,51 @@ function buildPdfArchive() {
         const regionDir = path.join(PATHS.archive, config.slug);
         if (!fs.existsSync(regionDir)) fs.mkdirSync(regionDir, { recursive: true });
 
-        // Generate Region Index (List of Months)
-        const sortedMonths = Object.keys(monthsData).sort().reverse();
-        const monthsHtml = generateIndexPage(
+        // Group this region's months by season (see seasonForMonth above).
+        // Season pages live alongside the month folders
+        // (archive/<region>/2026-27/ next to archive/<region>/2026-12/)
+        // so every existing month and PDF URL is preserved exactly.
+        const seasons = {}; // seasonId -> { label, startYear, months: [] }
+        for (const month of Object.keys(monthsData)) {
+            const season = seasonForMonth(month);
+            if (!seasons[season.id]) {
+                seasons[season.id] = { label: season.label, startYear: season.startYear, months: [] };
+            }
+            seasons[season.id].months.push(month);
+        }
+        const sortedSeasons = Object.entries(seasons)
+            .sort((a, b) => b[1].startYear - a[1].startYear);
+
+        // Generate Region Index (List of Seasons, most recent first)
+        const seasonsHtml = generateIndexPage(
             config.label,
             `../../`,
-            sortedMonths.map(m => ({ text: getMonthName(m), href: `${m}/index.html` })),
+            sortedSeasons.map(([seasonId, season]) => ({
+                text: `${season.label} (${monthRangeHint(season.months)})`,
+                href: `${seasonId}/index.html`
+            })),
             false,
             `../../forecast-archive/index.html`
         );
-        fs.writeFileSync(path.join(regionDir, 'index.html'), monthsHtml);
+        fs.writeFileSync(path.join(regionDir, 'index.html'), seasonsHtml);
+
+        // Generate Season Indexes (List of Months, most recent first).
+        // Note: stale season folders are not pruned in this version; if a
+        // season's data were ever removed, its generated page would need
+        // removing by hand. Month/PDF folders are never touched here.
+        for (const [seasonId, season] of sortedSeasons) {
+            const seasonDir = path.join(regionDir, seasonId);
+            if (!fs.existsSync(seasonDir)) fs.mkdirSync(seasonDir, { recursive: true });
+            const seasonHtml = generateIndexPage(
+                `${config.label} - ${season.label}`,
+                `../../../`,
+                [...season.months].sort().reverse()
+                    .map(m => ({ text: getMonthName(m), href: `../${m}/index.html` })),
+                false,
+                `../index.html`
+            );
+            fs.writeFileSync(path.join(seasonDir, 'index.html'), seasonHtml);
+        }
 
         for (const [month, datesData] of Object.entries(monthsData)) {
             const monthDir = path.join(regionDir, month);
@@ -277,7 +371,7 @@ function buildPdfArchive() {
 
         <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
             <p style="text-align: center; color: var(--text-secondary); font-size: 0.875rem;">
-                <a href="../index.html">&larr; Back to ${config.label}</a>
+                <a href="../${seasonForMonth(month).id}/index.html">&larr; Back to ${config.label} ${seasonForMonth(month).label}</a>
             </p>
         </footer>
     </div>
