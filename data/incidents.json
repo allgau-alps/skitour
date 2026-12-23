@@ -3263,7 +3263,8 @@
         "url": "https://lawinen.report/profiles",
         "local_path": null
       }
-    ]
+    ],
+    "pdf_path": "incident_bulletins/allgau-prealps/2026-12/2026-12-11.pdf"
   },
   {
     "id": "60e34931-2923-443c-9b1c-220694d634ca",
@@ -3352,6 +3353,7 @@
       "personInvolvement": "Yes",
       "reportStatus": "Verified"
     },
-    "linked_profiles": []
+    "linked_profiles": [],
+    "pdf_path": "incident_bulletins/allgau-alps-central/2026-12/2026-12-12.pdf"
   }
 ]
