@@ -45,4 +45,6 @@ jobs:
         with:
           commit_message: "Routine data update"
           branch: main
-          file_pattern: "data/* archive/* index.html"
+          # GitHub Pages serves committed files as-is, so generated section
+          # pages must be committed too or they never reach the live site.
+          file_pattern: "data/** archive/** incidents/** profiles/** ground-conditions/** webcams/** snow-depth/** forecast-archive/** index.html"
