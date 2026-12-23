@@ -1,5 +1,44 @@
 [
   {
+    "profil_id": "AT-07-01-20261223-849e9d",
+    "id": "AT-07-01-20261223-849e9d",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "region": "Tirol",
+    "datum": "2026-12-23 09:30:00",
+    "ort": "Jöchelspitze Standprofil",
+    "location": "Jöchelspitze Standprofil",
+    "seehoehe": 1702,
+    "elevation": 1702,
+    "latitude": 47.273115,
+    "longitude": 10.365772,
+    "hangneigung": 3,
+    "neigung": 3,
+    "slope": 3,
+    "exposition": 5,
+    "exposition_id": 5,
+    "aspect": "S",
+    "snowHeight": 88,
+    "ectScore": "ECTN11",
+    "rbScore": null,
+    "kbtScore": null,
+    "stability": "fair",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 11,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      }
+    ]
+  },
+  {
     "profil_id": "AT-07-01-20261220-95f085",
     "id": "AT-07-01-20261220-95f085",
     "legacy_id": null,
