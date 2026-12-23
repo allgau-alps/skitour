@@ -53,4 +53,4 @@ jobs:
           branch: main
           # GitHub Pages serves committed files as-is, so generated section
           # pages must be committed too or they never reach the live site.
-          file_pattern: "data/** archive/** incidents/** profiles/** ground-conditions/** webcams/** snow-depth/** forecast-archive/** index.html
+          file_pattern: "data/** archive/** incidents/** profiles/** ground-conditions/** webcams/** snow-depth/** forecast-archive/** index.html"
