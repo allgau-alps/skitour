@@ -13,15 +13,21 @@ const ARCHIVE_FILE = path.join(__dirname, '../data/uploads_archive.json');
 const IMAGES_DIR = path.join(__dirname, '../data/upload_images');
 
 function loadFile(filePath) {
-    if (fs.existsSync(filePath)) {
-        try {
-            return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-        } catch (e) {
-            log.error(`Failed to parse ${filePath}: ${e.message}`);
-            return [];
-        }
+    if (!fs.existsSync(filePath)) return [];
+    // A corrupt local file must not be treated as empty: that would
+    // let this run overwrite the uploads archive with only whatever
+    // the worker returned. Throw instead; main() catches it, keeps
+    // the last-good files untouched, and continues non-blocking.
+    let parsed;
+    try {
+        parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (e) {
+        throw new Error(`Refusing to overwrite corrupt ${filePath}: ${e.message}`);
     }
-    return [];
+    if (!Array.isArray(parsed)) {
+        throw new Error(`Refusing to overwrite ${filePath}: expected a JSON array`);
+    }
+    return parsed;
 }
 
 async function fetchUploads() {
@@ -36,6 +42,10 @@ async function fetchUploads() {
                 if (res.statusCode === 200) {
                     try {
                         const json = JSON.parse(data);
+                        if (!Array.isArray(json)) {
+                            reject(new Error('Worker response is not a JSON array'));
+                            return;
+                        }
                         resolve(json);
                     } catch (e) {
                         reject(new Error(`Failed to parse response: ${data.substring(0, 100)}`));
@@ -68,7 +78,16 @@ function processImageBase64(upload, imgField, filenameSuffix = '') {
     }
 }
 
+/**
+ * Fetch uploads once per run (from fetch:all; build.js no longer
+ * re-fetches). Isolated like mountain weather: worker failures and
+ * local file failures are logged loudly, last-good uploads files are
+ * kept, and this never exits non-zero or throws to its caller, so it
+ * cannot block the other fetchers, the build, or the commit.
+ * Returns a summary { ok, fetched, total, error? } for callers/tests.
+ */
 async function main() {
+    let fetchError = null;
     try {
         // Ensure directories exist
         if (!fs.existsSync(IMAGES_DIR)) fs.mkdirSync(IMAGES_DIR, { recursive: true });
@@ -132,6 +151,7 @@ async function main() {
             newUploads = await fetchUploads();
             log.info(`Retrieved ${newUploads.length} uploads from worker.`);
         } catch (e) {
+            fetchError = e;
             log.warn('Failed to fetch new uploads, proceeding with local data maintenance.');
             log.error(e.message);
         }
@@ -212,9 +232,17 @@ async function main() {
         fs.writeFileSync(ACTIVE_FILE, JSON.stringify(activeList, null, 2));
         log.info(`Updated Active ${ACTIVE_FILE} (${activeList.length} items)`);
 
+        return {
+            ok: !fetchError,
+            fetched: newUploads.length,
+            total: processedList.length,
+            ...(fetchError ? { error: fetchError.message } : {})
+        };
     } catch (e) {
-        log.error('Fatal error in fetch_uploads:', e);
-        process.exit(1);
+        log.error(
+            'Uploads fetch failed; keeping last-good uploads files and ' +
+            'continuing without blocking the run:', e);
+        return { ok: false, fetched: 0, total: null, error: e.message };
     }
 }
 

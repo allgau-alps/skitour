@@ -39,7 +39,7 @@
         "title": "Oberstdorf - Nebelhorn (Bergstation)",
         "location": "Allgäu",
         "type": "live",
-        "linkUrl": "https://ok-bergbahnen.panomax.com/nebelhorn?t=2026-01-16+20-00-00&r=15&z=100&tl=0",
+        "linkUrl": "https://ok-bergbahnen.panomax.com/nebelhorn?r=15&z=100&tl=0",
         "lat": 47.419481,
         "lon": 10.346831,
         "provider": "Panomax"

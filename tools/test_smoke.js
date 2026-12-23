@@ -48,11 +48,28 @@ Object.keys(REGION_CONFIG).forEach(regionSlug => {
 const mainIndex = path.join(PATHS.archive, 'index.html');
 assert(fs.existsSync(mainIndex), "Main index.html exists");
 
-const headersFile = path.join(PATHS.archive, '_headers');
-assert(fs.existsSync(headersFile), "_headers exists");
+// Note: archive/_headers does not exist (GitHub Pages ignores
+// _headers; the root copy is a Cloudflare leftover). Do not assert it.
 
 const healthFile = path.join(PATHS.archive, 'health.json');
 checkJson(healthFile, "Health Check");
+try {
+    const health = JSON.parse(fs.readFileSync(healthFile, 'utf8'));
+    assert(['ok', 'degraded'].includes(health.status),
+        `Health status is ok/degraded (got: ${health.status})`);
+    // builderResults is present from the first build after per-builder
+    // health landed; validate its shape when present.
+    if (health.builderResults !== undefined) {
+        assert(Array.isArray(health.builderResults), "Health builderResults is an array");
+        const failed = (health.builderResults || [])
+            .filter(r => r.status === 'failed').map(r => r.name);
+        assert(
+            (failed.length === 0) === (health.status === 'ok'),
+            `Health status matches builder outcomes (status: ${health.status}, failed: ${failed.join(', ') || 'none'})`);
+    }
+} catch (e) {
+    assert(false, `Health Check shape: ${e.message}`);
+}
 
 // Summary
 console.log("\n--------------------------------");

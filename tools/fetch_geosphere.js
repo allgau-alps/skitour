@@ -1,27 +1,31 @@
-const fs = require('fs');
 const { log: logger } = require('./lib/utils');
 const { fetchJsonWithRetry } = require('./lib/fetcher');
 const { TAWES_STATIONS, PATHS } = require('./lib/config');
+const { loadExistingStations, writeStationsGuarded } = require('./lib/weatherStationsGuard');
 
 const OUTPUT_FILE = PATHS.weatherStations;
 const DATASET = 'klima-v2-1h';
 
+// Austrian TAWES stations. This file is shared with fetch_weather.js
+// (Bavarian stations): package.json serialises the two writers
+// (fetch:weather:all) and lib/weatherStationsGuard refuses any write
+// that would drop the other source's stations. Failures here are
+// non-blocking (exit 0, last-good file kept), like mountain weather.
 const fetchGeosphere = async () => {
-    // 1. Load Existing Data
-    let existingStations = [];
-    if (fs.existsSync(OUTPUT_FILE)) {
-        try {
-            const raw = fs.readFileSync(OUTPUT_FILE, 'utf8');
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-                existingStations = parsed;
-            } else if (typeof parsed === 'object') {
-                existingStations = Object.values(parsed);
-            }
-        } catch (e) {
-            logger.warn('Could not read existing weather_stations.json');
-        }
+    // 1. Load Existing Data. A corrupt existing file is never
+    // overwritten / started fresh: that would drop the Bavarian
+    // stations. Keep it untouched for manual repair and continue.
+    const existingInfo = loadExistingStations(OUTPUT_FILE);
+    if (!existingInfo.ok) {
+        logger.error(
+            `Existing ${OUTPUT_FILE} is corrupt (${existingInfo.error}). ` +
+            'REFUSING to overwrite it or start fresh (that would drop the ' +
+            'Bavarian stations); keeping it for manual repair and continuing.');
+        return;
     }
+    const existingStations = existingInfo.stations;
+    // Snapshot before in-place updates, for the overwrite guard.
+    const existingSnapshot = existingStations.slice();
 
     // 2. Build TAWES Request
     const now = new Date();
@@ -51,9 +55,10 @@ const fetchGeosphere = async () => {
 
         // 3. Process Response
         if (!response.features || !response.timestamps) {
-            logger.error('Invalid Geosphere response format');
+            logger.error('Invalid Geosphere response format; keeping last-good data.');
             return;
         }
+        let updatedStations = 0;
 
         const timestamps = response.timestamps.map(ts => new Date(ts).toISOString());
 
@@ -118,13 +123,24 @@ const fetchGeosphere = async () => {
             } else {
                 existingStations.push(newEntry);
             }
+            updatedStations++;
         }
 
-        fs.writeFileSync(OUTPUT_FILE, JSON.stringify(existingStations, null, 2));
-        logger.info(`Updated ${TAWES_STATIONS.length} Austrian stations.`);
+        if (updatedStations === 0) {
+            logger.error(
+                'Geosphere response contained no recognised TAWES stations; ' +
+                'keeping last-good data untouched.');
+            return;
+        }
+        const written = writeStationsGuarded(
+            OUTPUT_FILE, { ok: true, stations: existingSnapshot }, existingStations,
+            TAWES_STATIONS.map(s => `AT-${s.id}`), logger);
+        if (written) {
+            logger.info(`Updated ${updatedStations} Austrian stations.`);
+        }
 
     } catch (e) {
-        logger.error('Failed to fetch Geosphere data:', e.message);
+        logger.error('Failed to fetch Geosphere data; keeping last-good data and continuing:', e.message);
     }
 };
 
