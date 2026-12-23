@@ -67,8 +67,10 @@ async function fetchAndProcess(source, dateStr) {
         if (bulletins) {
             for (const bulletin of bulletins) {
                 const result = await processBulletinForPdfs(bulletin, dateStr, source.type);
-                if (result === 'new') stats.pdfsNew++;
-                if (result === 'updated') stats.pdfsUpdated++;
+                if (result && result.status === 'new') stats.pdfsNew++;
+                if (result && result.status === 'updated') stats.pdfsUpdated++;
+                // PDF failures must fail the run, not pass silently.
+                if (result && result.errors > 0) stats.errors += result.errors;
             }
         }
 
