@@ -1,8 +1,136 @@
 const fs = require('fs');
 const path = require('path');
 const { generateIncidentPage, generateIncidentWeatherPage, generateIndexPage } = require('../templates');
-const { getDistance, deg2rad, formatDate, log } = require('../utils');
+const { getDistance, deg2rad, formatDate, log, translateAspect } = require('../utils');
 const { PATHS, WEATHER_STATIONS } = require('../config');
+
+// --- Display normalisation -------------------------------------------------
+// Legacy LAWIS records store coded fields as { id, text } objects (e.g.
+// details.avalanche.size = { id: 2, text: '2: medium avalanche' }) and
+// location numbers as plain values (details.location.elevation = 2080,
+// details.location.slope_angle = 40), while avalanche.report records use
+// plain strings / top-level elevation, incline and aspect. The template
+// interpolates fields directly, so structured values must be flattened to
+// human strings here or they render as "[object Object]", and legacy
+// elevation/incline must be lifted to the top level or they render "N/A"
+// despite the data being present. Missing / "unknown" values normalise to
+// null and are omitted from the page rather than shown as N/A / unknown.
+
+/**
+ * Flatten a coded field to its human text.
+ * { id, text } -> text; string/number -> itself; arrays -> joined parts.
+ * Returns null for missing, empty or "unknown" values.
+ */
+function formatIncidentValue(value) {
+    if (value == null) return null;
+    if (Array.isArray(value)) {
+        const parts = value.map(formatIncidentValue).filter(Boolean);
+        return parts.length ? parts.join(', ') : null;
+    }
+    if (typeof value === 'object') {
+        return formatIncidentValue(value.text ?? value.label ?? value.name ?? value.value);
+    }
+    const text = String(value).trim();
+    if (!text || text === '-' || /^unknown$/i.test(text)) return null;
+    return text;
+}
+
+/**
+ * Decode an aspect to a compass direction.
+ * Accepts 'NE', 1-8 / '1'-'8' (LAWIS exposition codes, 1 = N .. 8 = NW),
+ * and { id, text } objects. Returns null when missing or unknown (id 9).
+ */
+function decodeAspect(value) {
+    if (value == null) return null;
+    if (typeof value === 'object') {
+        return decodeAspect(value.text) ?? decodeAspect(value.id);
+    }
+    const text = String(value).trim();
+    if (!text || text === '-' || /^unknown$/i.test(text)) return null;
+    if (/^[1-8]$/.test(text)) return translateAspect(text);
+    if (/^\d+$/.test(text)) return null; // e.g. 9 = unknown in LAWIS codes
+    return text;
+}
+
+/** First finite number among candidates (plain, numeric string or { value }). */
+function numericValue(...candidates) {
+    for (const candidate of candidates) {
+        if (candidate == null) continue;
+        const raw = typeof candidate === 'object' ? candidate.value : candidate;
+        if (raw == null || raw === '') continue;
+        const num = Number(raw);
+        if (Number.isFinite(num)) return num;
+    }
+    return null;
+}
+
+/**
+ * Return a display-ready copy of an incident: coded size/type/trigger/
+ * dangerRating flattened, legacy elevation/incline/aspect lifted to the
+ * top level, unknown/missing values removed. The source record is not
+ * mutated. If nothing in the avalanche block is displayable (and there are
+ * no attachments or people-involved figures), the block is dropped so the
+ * page does not render an empty "Avalanche details" section.
+ */
+function normalizeIncidentForDisplay(inc) {
+    const details = inc.details || {};
+    const location = (details.location && typeof details.location === 'object') ? details.location : {};
+    const avalanche = (details.avalanche && typeof details.avalanche === 'object') ? details.avalanche : null;
+
+    const display = { ...inc, details: { ...details } };
+
+    const elevation = numericValue(inc.elevation, location.elevation, avalanche?.startZoneElevation);
+    const incline = numericValue(inc.incline, location.incline, location.slope_angle, avalanche?.startZoneIncline);
+    const aspect = decodeAspect(inc.aspect ?? location.aspect ?? avalanche?.startZoneAspect);
+    if (elevation != null) display.elevation = elevation; else delete display.elevation;
+    if (incline != null) display.incline = incline; else delete display.incline;
+    if (aspect != null) display.aspect = aspect; else delete display.aspect;
+
+    if (avalanche) {
+        const flat = {
+            ...avalanche,
+            size: formatIncidentValue(avalanche.size),
+            type: formatIncidentValue(avalanche.type),
+            trigger: formatIncidentValue(avalanche.trigger),
+            dangerRating: formatIncidentValue(avalanche.dangerRating)
+        };
+        const involved = details.involved || {};
+        const hasInvolved = involved.numberInvolved != null ||
+            !!involved.partlyBuried || !!involved.fatalities;
+        const hasAttachments = !!(details.attachments && details.attachments.length);
+        if (flat.size || flat.type || flat.trigger || flat.dangerRating || hasInvolved || hasAttachments) {
+            display.details.avalanche = flat;
+        } else {
+            delete display.details.avalanche;
+        }
+    }
+    return display;
+}
+
+/**
+ * The incident template always renders Elevation/Incline/Aspect meta items,
+ * falling back to "N/A". Omit those items when the value is genuinely
+ * missing instead of publishing "N/A".
+ */
+function stripMissingMetaItems(html) {
+    return html.replace(
+        /\s*<div class="meta-item"><strong>(?:Elevation|Incline|Aspect):<\/strong>\s*(?:N\/A|unknown)<\/div>/g,
+        ''
+    );
+}
+
+/**
+ * An incident is renderable when it has a description, source images, or
+ * structured detail (avalanche.report records often have no description
+ * text). There is no hard-coded exclusion list: every record in
+ * data/incidents.json that meets this bar is published.
+ */
+function isRenderableIncident(inc, hasImages = false) {
+    const hasDesc = !!(inc.comments_en || inc.details?.comments_en || inc.comments || inc.details?.comments);
+    const hasStructured = !!(inc.avalancheReportId || inc.details?.avalanche ||
+        (inc.details?.attachments && inc.details.attachments.length > 0));
+    return hasDesc || hasImages || hasStructured;
+}
 
 // Helper to compute correct bulletin path based on incident region
 function computeBulletinPath(inc) {
@@ -132,19 +260,12 @@ function buildIncidentPages() {
     let incidents = JSON.parse(fs.readFileSync(rawDataPath, 'utf8'));
     const historicWeatherMap = loadHistoricWeather();
 
-    // Filter Incidents (Robust Removal: Excluded IDs & Empty Content)
-    const excludedIds = ['10872', '10796', '10791', '10354'];
+    // Filter incidents: keep every record with a description, source
+    // images or structured detail. No hard-coded exclusions.
     incidents = incidents.filter(inc => {
-        const hasDesc = !!(inc.comments_en || inc.details?.comments_en || inc.comments || inc.details?.comments);
-        // Check source images existence
         const sourceImagesDir = path.join(PATHS.incidentImages, String(inc.id));
         const hasImages = fs.existsSync(sourceImagesDir) && fs.readdirSync(sourceImagesDir).length > 0;
-
-        // avalanche.report incidents often have no description text;
-        // structured detail / attachments still make them real reports.
-        const hasStructured = !!(inc.avalancheReportId || inc.details?.avalanche ||
-            (inc.details?.attachments && inc.details.attachments.length > 0));
-        return (hasDesc || hasImages || hasStructured) && !excludedIds.includes(String(inc.id));
+        return isRenderableIncident(inc, hasImages);
     });
 
     // Ensure output dirs
@@ -266,7 +387,14 @@ function buildIncidentPages() {
 
             profilesHtml = inc.linked_profiles.map(p => {
                 const profileDate = p.date ? p.date.split(' ')[0] : 'Unknown';
-                const profileAspect = p.aspect || '-';
+                // Legacy linked profiles carry numeric exposition codes
+                // (1 = N .. 8 = NW); decode instead of showing "Aspect: 1".
+                const profileAspect = decodeAspect(p.aspect ?? p.exposition ?? p.exposition_id);
+                const profileElevation = numericValue(p.elevation, p.seehoehe);
+                const profileMeta = [
+                    profileElevation != null ? `Elev: ${profileElevation}m` : '',
+                    profileAspect ? `Aspect: ${profileAspect}` : ''
+                ].filter(Boolean).join(' | ');
                 const locationParam = p.location ? `&location=${encodeURIComponent(p.location)}` : '';
                 const mapLink = `../profiles/map.html?lat=${p.latitude}&lon=${p.longitude}&profileId=${p.id}${locationParam}${incLat && incLon ? `&incLat=${incLat}&incLon=${incLon}&incId=${inc.id}&incFilename=${filename}` : ''}`;
                 return `
@@ -275,9 +403,9 @@ function buildIncidentPages() {
                             <strong>${profileDate}</strong>
                             <a href="${mapLink}" style="color:#0284c7; text-decoration:none;" title="View on Interactive Map">📍 ${Number(p.dist_km).toFixed(1)} km away</a>
                         </div>
-                        <div style="font-size:0.9rem; margin-bottom:0.5rem;">
-                            Elev: ${p.elevation}m | Aspect: ${profileAspect}
-                        </div>
+                        ${profileMeta ? `<div style="font-size:0.9rem; margin-bottom:0.5rem;">
+                            ${profileMeta}
+                        </div>` : ''}
                         <a href="../profiles/${p.id}.html?back=${encodeURIComponent('../incidents/' + filename)}" style="color:#0284c7; text-decoration:none;">View Profile →</a>
                     </div>`;
             }).join('');
@@ -325,7 +453,17 @@ function buildIncidentPages() {
         inc.hasDescription = !!(inc.comments_en || inc.details?.comments_en || inc.comments || inc.details?.comments);
         inc.hasProfiles = (inc.linked_profiles && inc.linked_profiles.length > 0);
 
-        const html = generateIncidentPage(inc, imagesHtml, weatherLink, profilesHtml, '../');
+        // Flatten coded legacy fields / lift elevation, incline and aspect
+        // for display; omit meta items whose value is genuinely missing.
+        const displayInc = {
+            ...normalizeIncidentForDisplay(inc),
+            filename: inc.filename,
+            pdf_path: inc.pdf_path,
+            closestProfile: inc.closestProfile
+        };
+        const html = stripMissingMetaItems(
+            generateIncidentPage(displayInc, imagesHtml, weatherLink, profilesHtml, '../')
+        );
 
         // Filename already calculated above
         try {
@@ -337,7 +475,7 @@ function buildIncidentPages() {
     });
 
     // 5. Generate Index
-    // Incidents array is ALREADY filtered upstream (excluded IDs & empty content)
+    // Incidents array is ALREADY filtered upstream (empty content only)
     // and objects have metadata attached from the loop above.
     const links = incidents.map(inc => {
         const dateStr = inc.date ? inc.date.split(' ')[0] : inc.date;
@@ -358,4 +496,12 @@ function buildIncidentPages() {
     return count;
 }
 
-module.exports = { buildIncidentPages };
+module.exports = {
+    buildIncidentPages,
+    // Exported for tools/test_cleanup_incidents.js
+    formatIncidentValue,
+    decodeAspect,
+    normalizeIncidentForDisplay,
+    stripMissingMetaItems,
+    isRenderableIncident
+};

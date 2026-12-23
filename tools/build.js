@@ -7,6 +7,7 @@ const { buildWeatherPages } = require('./lib/builders/buildWeatherPages');
 const { buildIncidentPages } = require('./lib/builders/buildIncidentPages');
 const { buildProfilePages } = require('./lib/builders/buildProfilePages');
 const { buildSnowDepth } = require('./lib/builders/buildSnowDepth');
+const { runBuilder, recordFailure, summarizeHealth, exitCodeFor } = require('./lib/buildHealth');
 
 async function main() {
     logger.info('Starting build process...');
@@ -14,95 +15,47 @@ async function main() {
     logger.info(`PATHS.root: ${PATHS.root}`);
 
     const start = Date.now();
+    // Every builder outcome is recorded and published in health.json.
+    // A failed builder degrades health and is logged loudly, but does
+    // not stop the other sections building or being committed; see
+    // lib/buildHealth.js for the exit-code design.
+    const results = [];
 
-    try {
-        logger.info('Ensuring archive dir...');
+    await runBuilder(results, 'ensureArchiveDir', () => {
         if (!fs.existsSync(PATHS.archive)) {
             fs.mkdirSync(PATHS.archive, { recursive: true });
         }
-    } catch (e) {
-        logger.error('Error creating archive dir:', e);
-    }
+    }, logger);
 
-    // Phase 1: Run independent builders in parallel
+    // Phase 1: Run independent builders in parallel.
+    // Note: uploads are fetched once, in fetch:all (fetch:uploads),
+    // before this build runs -- buildGroundConditions and
+    // buildProfilePages read data/uploads.json from disk. This build
+    // deliberately does not re-fetch them (it used to, as a second
+    // fetch per run). Running `npm run build` standalone therefore
+    // uses the last fetched uploads; run `npm run fetch:uploads`
+    // first if fresh uploads are needed.
     logger.info('Running independent builders in parallel...');
     const phase1Start = Date.now();
 
     await Promise.allSettled([
-        // Weather pages - independent
-        (async () => {
-            try {
-                logger.info('Running buildWeatherPages...');
-                buildWeatherPages();
-            } catch (e) {
-                logger.error('Error in buildWeatherPages:', e);
-            }
-        })(),
-
-        // PDF archive - independent
-        (async () => {
-            try {
-                logger.info('Running buildPdfArchive...');
-                buildPdfArchive();
-            } catch (e) {
-                logger.error('Error in buildPdfArchive:', e);
-            }
-        })(),
-
-        // Incident pages - independent
-        (async () => {
-            try {
-                logger.info('Running buildIncidentPages...');
-                buildIncidentPages();
-            } catch (e) {
-                logger.error('Error in buildIncidentPages:', e);
-            }
-        })(),
-
-        // Snow depth - independent
-        (async () => {
-            try {
-                logger.info('Running buildSnowDepth...');
-                buildSnowDepth();
-            } catch (e) {
-                logger.error('Error in buildSnowDepth:', e);
-            }
-        })(),
-
-        // Ground conditions - independent
-        (async () => {
-            try {
-                const { buildGroundConditions } = require('./lib/builders/buildGroundConditions');
-                logger.info('Running buildGroundConditions...');
-                buildGroundConditions();
-            } catch (e) {
-                logger.error('Error in buildGroundConditions:', e);
-            }
-        })()
+        runBuilder(results, 'buildWeatherPages', () => buildWeatherPages(), logger),
+        runBuilder(results, 'buildPdfArchive', () => buildPdfArchive(), logger),
+        runBuilder(results, 'buildIncidentPages', () => buildIncidentPages(), logger),
+        runBuilder(results, 'buildSnowDepth', () => buildSnowDepth(), logger),
+        runBuilder(results, 'buildGroundConditions', () => {
+            const { buildGroundConditions } = require('./lib/builders/buildGroundConditions');
+            buildGroundConditions();
+        }, logger)
     ]);
 
     logger.info(`Phase 1 completed in ${(Date.now() - phase1Start) / 1000}s`);
 
-    // Phase 2: Fetch uploads (required for profiles)
-    try {
-        logger.info('Fetching latest uploads...');
-        const { fetchUploads } = require('./fetch_uploads');
-        await fetchUploads();
-    } catch (e) {
-        logger.error('Error fetching uploads (continuing build):', e);
-    }
+    // Phase 2: Build profiles (reads uploads fetched by fetch:all)
+    await runBuilder(results, 'buildProfilePages', () => buildProfilePages(), logger);
 
-    // Phase 3: Build profiles (depends on uploads)
-    try {
-        logger.info('Running buildProfilePages...');
-        buildProfilePages();
-    } catch (e) {
-        logger.error('Error in buildProfilePages:', e);
-    }
-
-    // Phase 4: Generate Archive Root Index (Now just for Regions)
-    try {
-        logger.info('Generating Archive Root Index...');
+    // Phase 3: Generate Archive Root Index (Now just for Regions)
+    await runBuilder(results, 'buildArchiveIndex', () => {
         const indexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +69,7 @@ async function main() {
     <div class="container">
         <header><div class="header-content"><span class="logo">Skitour Allgäu</span>
         <div class="date-nav">
-            Updates daily @ 06:00, 14:00 & 18:00 CET.<br>
+            Updates daily @ 05:00, 13:00 & 17:00 UTC (06:00, 14:00 & 18:00 CET / 07:00, 15:00 & 19:00 CEST).<br>
             Changes may take a few hours to appear.
         </div></div></header>
         <h1>Forecast Archive</h1>
@@ -129,7 +82,7 @@ async function main() {
         
         <h2>Regions</h2>
         <div class="grid">
-            ${getRegionLinks()}
+            ${getRegionLinks(results)}
         </div>
         <footer><p>Generated on ${new Date().toLocaleString()}</p></footer>
     </div>
@@ -139,43 +92,64 @@ async function main() {
         const indexDest = path.join(PATHS.archive, 'index.html');
         fs.writeFileSync(indexDest, indexHtml);
         logger.info('Archive index generated.');
+    }, logger);
 
-        // Generate Health Check File
-        try {
-            const healthData = {
-                status: 'ok',
-                lastBuild: new Date().toISOString(),
-                builders: {
-                    phase1: 'parallel',
-                    phase2: 'uploads',
-                    phase3: 'profiles',
-                    phase4: 'index'
-                },
-                durationSeconds: (Date.now() - start) / 1000
-            };
-            fs.writeFileSync(path.join(PATHS.archive, 'health.json'), JSON.stringify(healthData, null, 2));
-            logger.info('Health check file generated.');
-        } catch (e) {
-            logger.error('Error generating health.json:', e);
+    // Health file: written even if the index (or any builder) failed,
+    // so a fresh health.json honestly reports degraded builds instead
+    // of the previous hardcoded 'ok'.
+    const healthData = summarizeHealth(results, {
+        lastBuild: new Date().toISOString(),
+        durationSeconds: (Date.now() - start) / 1000,
+        // Legacy phase-descriptor map, kept for backward compatibility;
+        // per-builder outcomes are in healthData.builderResults.
+        phases: {
+            phase1: 'parallel',
+            phase2: 'profiles',
+            phase3: 'index'
         }
-
+    });
+    let healthWritten = false;
+    try {
+        fs.writeFileSync(path.join(PATHS.archive, 'health.json'), JSON.stringify(healthData, null, 2));
+        healthWritten = true;
+        logger.info(`Health check file generated (status: ${healthData.status}).`);
     } catch (e) {
-        logger.error('Error generating root index:', e);
+        logger.error('Error generating health.json:', e);
     }
 
-    logger.info(`Build completed in ${(Date.now() - start) / 1000}s`);
+    if (healthData.failedBuilders.length > 0) {
+        logger.error(
+            `BUILD DEGRADED: ${healthData.failedBuilders.length} builder(s) failed: ` +
+            `${healthData.failedBuilders.join(', ')}. Other sections were still built; ` +
+            'see archive/health.json builderResults for errors.');
+    }
+    logger.info(`Build completed in ${(Date.now() - start) / 1000}s (status: ${healthData.status})`);
+
+    // Partial failure exits 0 so the workflow commits what built plus
+    // the degraded health file. Non-zero only when nothing succeeded
+    // or health.json could not be written (see lib/buildHealth.js).
+    process.exitCode = exitCodeFor(results, { healthWritten });
+    if (process.exitCode !== 0) {
+        logger.error('BUILD FAILED: exiting non-zero; last-good site stays up.');
+    }
 }
 
-function getRegionLinks() {
+function getRegionLinks(results) {
     try {
         const { REGION_CONFIG } = require('./lib/config');
         return Object.values(REGION_CONFIG).map(r =>
             `<a href="${r.slug}/index.html" class="card"><h2>${r.label}</h2></a>`
         ).join('');
     } catch (e) {
+        // Index still generated (without region links), but the
+        // failure is recorded so health reports degraded.
         logger.error('Error in getRegionLinks:', e);
+        if (results) recordFailure(results, 'getRegionLinks', e);
         return '';
     }
 }
 
-main();
+main().catch(e => {
+    logger.error('Fatal error in build:', e);
+    process.exitCode = 1;
+});

@@ -21,7 +21,7 @@ check('fetch_daily treats 404 as no bulletin, other errors fail', () => {
     const src = fs.readFileSync(path.join(__dirname, 'fetch_daily.js'), 'utf8');
     assert.match(src, /e\.statusCode === 404/);
     assert.match(src, /no bulletin for/);
-    assert.match(src, /stats\.errors\+\+/);
+    assert.match(src, /errorStats\.errors\+\+/); // today errors fail the run; backfill errors retry
     assert.match(src, /process\.exit\(stats\.errors > 0 \? 1 : 0\)/);
 });
 
