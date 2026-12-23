@@ -18,7 +18,7 @@ const CACHE_DIR = PATHS.bulletinCache;
 if (!fs.existsSync(CACHE_DIR)) fs.mkdirSync(CACHE_DIR, { recursive: true });
 
 // Stats tracking
-const stats = { fetched: 0, cached: 0, pdfsNew: 0, pdfsUpdated: 0, errors: 0 };
+const stats = { fetched: 0, cached: 0, pdfsNew: 0, pdfsUpdated: 0, errors: 0, noBulletin: 0 };
 
 // Helper to fetch and process a single source
 /**
@@ -77,6 +77,19 @@ async function fetchAndProcess(source, dateStr) {
         return true;
 
     } catch (e) {
+        // A 404 bulletin JSON means that service published no bulletin
+        // for this date (season not started / already ended, or an
+        // evening run asking for tomorrow before publication). That is
+        // a normal state, not a failure: log it and carry on so the
+        // other sources still fetch, build and commit. This asymmetry
+        // is what stopped updates in April 2026 (AT-08 ended 21 Apr,
+        // its JSON 404'd, and every run failed before build/commit).
+        // Every other failure stays loud and fails the run.
+        if (e && e.statusCode === 404) {
+            log.warn(`${source.name}: no bulletin for ${dateStr} (HTTP 404) - skipping source`);
+            stats.noBulletin++;
+            return true;
+        }
         log.error(`${source.name} processing failed`, e);
         stats.errors++;
         return false;
@@ -111,6 +124,7 @@ async function fetchAndProcess(source, dateStr) {
     log.info(`--- Summary ---`);
     log.info(`Sources fetched: ${stats.fetched}, cached: ${stats.cached}`);
     log.info(`PDFs new: ${stats.pdfsNew}, updated: ${stats.pdfsUpdated}`);
+    if (stats.noBulletin > 0) log.warn(`No bulletin (404, skipped): ${stats.noBulletin}`);
     if (stats.errors > 0) log.warn(`Errors: ${stats.errors}`);
 
     process.exit(stats.errors > 0 ? 1 : 0);

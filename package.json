@@ -18,7 +18,8 @@
     "fetch:all": "npm-run-all -p fetch:daily fetch:weather fetch:report fetch:geosphere fetch:uploads fetch:chain:profiles",
     "serve": "serve .",
     "lint": "eslint tools snow-depth",
-    "lint:fix": "eslint tools snow-depth --fix"
+    "lint:fix": "eslint tools snow-depth --fix",
+    "test:restart": "node tools/test_restart.js"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.8.11",

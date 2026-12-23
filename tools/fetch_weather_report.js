@@ -4,8 +4,46 @@ const puppeteer = require('puppeteer');
 require('dotenv').config();
 const { log } = require('./lib/utils');
 const { translateText } = require('./lib/translator');
+const { parseIssuedDate, targetDateForIssued, latestArchiveDate } = require('./lib/mountainWeather');
 
 const OUTPUT_FILE = path.join(__dirname, '../data/weather_archive.json');
+const STATUS_FILE = path.join(__dirname, '../data/weather_report_status.json');
+
+/**
+ * Mountain weather (DWD Regional Weather Advice for the German Alps,
+ * scraped from the Bavarian avalanche service) feeds the "Mountain
+ * Weather" pages linked from forecast archive cards. It is valuable
+ * context alongside the bulletin, but it must never block bulletin
+ * updates: on failure the last-good archive is retained untouched,
+ * staleness is flagged in data/weather_report_status.json and the
+ * logs, and the script exits 0. Forecast cards simply have no
+ * Mountain Weather link for days with no report.
+ */
+function writeStatus(status) {
+    try {
+        let existing = null;
+        if (fs.existsSync(STATUS_FILE)) {
+            try { existing = JSON.parse(fs.readFileSync(STATUS_FILE, 'utf8')); } catch (e) { /* rewrite below */ }
+        }
+        // Avoid churn: only write on status/date change, not every run.
+        if (existing && existing.status === status.status &&
+            existing.latestReportDate === status.latestReportDate) return;
+        fs.writeFileSync(STATUS_FILE, JSON.stringify(status, null, 2));
+    } catch (e) {
+        log.warn(`Could not write weather report status: ${e.message}`);
+    }
+}
+
+function loadArchive() {
+    if (!fs.existsSync(OUTPUT_FILE)) return [];
+    try {
+        const data = JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf8'));
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        log.warn('Failed to parse existing weather archive; treating as empty for status only');
+        return [];
+    }
+}
 
 // --- Fetching Logic ---
 
@@ -90,41 +128,17 @@ const main = async () => {
                 throw new Error('Empty content retrieved');
             }
 
-            // Extract Date for Archiving
-            let datePart, timePart;
-            const germanDateMatch = content.match(/(\d{2}\.\d{2}\.\d{4}), um (\d{2}\.\d{2}) Uhr/);
-            const englishDateMatch = content.match(/(\d{2}\.\d{2}\.\d{4}), at (\d{1,2}\.\d{2}) (a\.m\.|p\.m\.)/);
-
-            let issuedDate;
-
-            if (germanDateMatch) {
-                datePart = germanDateMatch[1];
-                timePart = germanDateMatch[2];
-                const [day, month, year] = datePart.split('.');
-                const [hour, minute] = timePart.split('.');
-                issuedDate = new Date(`${year}-${month}-${day}T${hour}:${minute}:00`);
-            } else if (englishDateMatch) {
-                datePart = englishDateMatch[1];
-                const timeRaw = englishDateMatch[2];
-                const ampm = englishDateMatch[3];
-                const [day, month, year] = datePart.split('.');
-                let [hour, minute] = timeRaw.split('.').map(Number);
-                if (ampm === 'p.m.' && hour !== 12) hour += 12;
-                if (ampm === 'a.m.' && hour === 12) hour = 0;
-                issuedDate = new Date(`${year}-${month}-${day}T${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:00`);
-            } else {
-                log.warn('Could not parse date from content, using current date as fallback');
-                issuedDate = new Date();
+            // Extract Date for Archiving. Source now writes
+            // "22.12.2026, um 14:00 Uhr" (colon); older reports used
+            // "14.00 Uhr". parseIssuedDate accepts both. If the date
+            // cannot be parsed, fail this attempt rather than archive
+            // a wrong-dated report: last-good data stays in place.
+            const issuedDate = parseIssuedDate(content);
+            if (!issuedDate) {
+                throw new Error('Could not parse issued date from weather report content');
             }
-
             log.info(`Report Issued: ${issuedDate.toLocaleString()}`);
-
-            const hour = issuedDate.getHours();
-            let targetDate = new Date(issuedDate);
-            if (hour >= 14) {
-                targetDate.setDate(targetDate.getDate() + 1);
-            }
-            const targetDateStr = targetDate.toISOString().split('T')[0];
+            const targetDateStr = targetDateForIssued(issuedDate);
             log.info(`Target Date for Archive: ${targetDateStr}`);
 
             // Translate with fallback
@@ -137,15 +151,12 @@ const main = async () => {
                 translatedHtml = content; // Fallback to original
             }
 
-            // Prepare Entry
-            let archive = [];
-            if (fs.existsSync(OUTPUT_FILE)) {
-                try {
-                    archive = JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf8'));
-                } catch (e) {
-                    log.warn('Failed to parse existing weather archive, starting fresh');
-                    archive = [];
-                }
+            // Prepare Entry. Never start fresh over a parse failure:
+            // that would delete the mountain-weather archive.
+            let archive = loadArchive();
+            if (fs.existsSync(OUTPUT_FILE) && archive.length === 0 &&
+                fs.readFileSync(OUTPUT_FILE, 'utf8').trim() !== '[]') {
+                throw new Error('Existing weather archive is unparseable; refusing to overwrite it');
             }
 
             // Format Issued String
@@ -175,6 +186,11 @@ const main = async () => {
 
             fs.writeFileSync(OUTPUT_FILE, JSON.stringify(archive, null, 2));
             log.info(`Weather archive updated successfully.`);
+            writeStatus({
+                status: 'ok',
+                latestReportDate: latestArchiveDate(archive),
+                checkedAt: new Date().toISOString()
+            });
 
             await browser.close();
             return; // Success - exit retry loop
@@ -191,10 +207,22 @@ const main = async () => {
                 }
             }
 
-            // If this was the last attempt, throw the error
+            // Isolation: after retries, keep last-good archive, flag
+            // staleness, and exit 0 so bulletin fetch/build/commit
+            // proceed. A scrape hiccup must not stop avalanche
+            // forecast updates.
             if (attempt === maxRetries) {
-                log.error('All retry attempts exhausted. Weather fetch failed.');
-                throw e;
+                const archive = loadArchive();
+                const latest = latestArchiveDate(archive);
+                log.warn(`Mountain weather fetch failed after ${maxRetries} attempts (${e.message}). ` +
+                    `Keeping last-good archive (latest report: ${latest || 'none'}); continuing without blocking forecasts.`);
+                writeStatus({
+                    status: 'stale',
+                    latestReportDate: latest,
+                    lastError: e.message,
+                    checkedAt: new Date().toISOString()
+                });
+                return;
             }
 
             // Exponential backoff: 2s, 4s, 8s
@@ -205,4 +233,7 @@ const main = async () => {
     }
 };
 
-main();
+main().catch(e => {
+    log.warn(`Mountain weather fetch failed (${e.message}); keeping last-good archive, continuing.`);
+    process.exit(0);
+});
