@@ -14,6 +14,12 @@ on:
 permissions:
   contents: write
 
+# Never let two runs race to push to main (non-fast-forward rejection);
+# queue instead of cancelling so no update is lost.
+concurrency:
+  group: daily-fetch
+  cancel-in-progress: false
+
 jobs:
   fetch-and-build:
     runs-on: ubuntu-latest
@@ -21,12 +27,12 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Node dependencies
@@ -41,10 +47,10 @@ jobs:
         run: npm run build
 
       - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "Routine data update"
           branch: main
           # GitHub Pages serves committed files as-is, so generated section
           # pages must be committed too or they never reach the live site.
-          file_pattern: "data/** archive/** incidents/** profiles/** ground-conditions/** webcams/** snow-depth/** forecast-archive/** index.html"
+          file_pattern: "data/** archive/** incidents/** profiles/** ground-conditions/** webcams/** snow-depth/** forecast-archive/** index.html
