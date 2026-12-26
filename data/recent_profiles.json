@@ -1,5 +1,81 @@
 [
   {
+    "profil_id": "DE-BY-12-20261226-65177d",
+    "id": "DE-BY-12-20261226-65177d",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "DE-BY-12",
+    "region": "Allgäuer Alpen Mitte",
+    "datum": "2026-12-26 16:01:33",
+    "ort": "lat/long: 47.43875, 10.37974",
+    "location": "lat/long: 47.43875, 10.37974",
+    "seehoehe": 2130,
+    "elevation": 2130,
+    "latitude": 47.438782182469566,
+    "longitude": 10.37978861480127,
+    "hangneigung": 29,
+    "neigung": 29,
+    "slope": 29,
+    "exposition": 7,
+    "exposition_id": 7,
+    "aspect": "W",
+    "snowHeight": 80,
+    "ectScore": "ECTN12,ECTN28",
+    "rbScore": null,
+    "kbtScore": "KBT-light-smooth",
+    "stability": "very-poor",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 12,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      },
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 28,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      }
+    ]
+  },
+  {
+    "profil_id": "DE-BY-11-20261226-52dd55",
+    "id": "DE-BY-11-20261226-52dd55",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "DE-BY-11",
+    "region": "Allgäuer Voralpen",
+    "datum": "2026-12-26 11:42:05",
+    "ort": "Breitenberg Messfeld",
+    "location": "Breitenberg Messfeld",
+    "seehoehe": 1500,
+    "elevation": 1500,
+    "latitude": 47.54279014966244,
+    "longitude": 10.564812951610605,
+    "hangneigung": 2,
+    "neigung": 2,
+    "slope": 2,
+    "exposition": 4,
+    "exposition_id": 4,
+    "aspect": "SE",
+    "snowHeight": 33,
+    "ectScore": null,
+    "rbScore": null,
+    "kbtScore": null,
+    "stability": "no-test",
+    "external_url": "https://lawinen.report/profiles"
+  },
+  {
     "profil_id": "AT-07-01-20261223-849e9d",
     "id": "AT-07-01-20261223-849e9d",
     "legacy_id": null,
