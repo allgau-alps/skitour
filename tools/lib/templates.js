@@ -717,7 +717,7 @@ function generateGroundConditionsPage(data) {
                     
                     if(res.ok) {
                         closeModal(); // Close delete confirmation first
-                        showMessage('Report Removed', 'It will disappear permanently on the next site update. (Updates daily @ 05:00, 13:00 & 17:00 UTC)');
+                        showMessage('Report Removed', 'It will disappear permanently on the next site update. (Updated morning, afternoon and evening; changes can lag a few hours.)');
                         // Visually remove
                         const card = deleteTargetBtn.closest('.archive-item');
                         if(card) {
@@ -1140,7 +1140,7 @@ function generateUploadPage() {
 
                     if(res.ok) {
                         statusDiv.className = 'status-msg success';
-                        statusDiv.innerText = editingId ? 'Update Successful! Rebuild needed to see changes.' : 'Report Submitted! Should be displayed on next site update. (Updates daily @ 05:00, 13:00 & 17:00 UTC)';
+                        statusDiv.innerText = editingId ? 'Update Successful! Rebuild needed to see changes.' : 'Report Submitted! Should be displayed on next site update. (Updated morning, afternoon and evening; changes can lag a few hours.)';
                         if (!editingId) form.reset();
                         
                         // Clear map if new upload

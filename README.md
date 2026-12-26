@@ -6,7 +6,7 @@ A comprehensive, automated archive for avalanche bulletins, weather data, snow p
 
 ## 🤖 Automation
 
-The site is updated automatically **3 times per day** (06:00, 14:00, 18:00 CET) via GitHub Actions.
+The site is updated automatically **three times per day** (morning, afternoon and evening) via GitHub Actions. Scheduled runs can lag a few hours behind; tomorrow’s avalanche forecast is added the evening before.
 
 ### Workflow: `daily-fetch.yml`
 1.  **Fetch Data**: Runs `npm run fetch:all`, which executes a sequence of scripts:
