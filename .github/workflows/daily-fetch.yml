@@ -3,12 +3,15 @@ name: Daily Avalanche Fetch
 on:
   schedule:
     # Run 3 times daily (times in UTC, assuming CET = UTC+1):
-    # 06:00 CET = 05:00 UTC (Morning update)
-    - cron: "0 5 * * *"
-    # 14:00 CET = 13:00 UTC (Early afternoon)
-    - cron: "0 13 * * *"
-    # 18:00 CET = 17:00 UTC (Evening update)
-    - cron: "0 17 * * *"
+    # Odd minutes avoid GitHub's congested top-of-hour schedule slots,
+    # which dropped/delayed the 13:00 and 17:00 UTC runs on 23 Dec 2026
+    # and had not landed the 05:00 UTC run by 08:40 UTC on 24 Dec 2026.
+    # 06:07 CET = 05:07 UTC (Morning update)
+    - cron: "7 5 * * *"
+    # 14:07 CET = 13:07 UTC (Early afternoon)
+    - cron: "7 13 * * *"
+    # 18:07 CET = 17:07 UTC (Evening update)
+    - cron: "7 17 * * *"
   workflow_dispatch:
 
 permissions:
