@@ -46,7 +46,8 @@
           "text": "no propagation (N)"
         }
       }
-    ]
+    ],
+    "avalancheReportId": "DE-BY-12-20261226-65177d"
   },
   {
     "profil_id": "DE-BY-11-20261226-52dd55",
@@ -73,7 +74,8 @@
     "rbScore": null,
     "kbtScore": null,
     "stability": "no-test",
-    "external_url": "https://lawinen.report/profiles"
+    "external_url": "https://lawinen.report/profiles",
+    "avalancheReportId": "DE-BY-11-20261226-52dd55"
   },
   {
     "profil_id": "AT-07-01-20261223-849e9d",
