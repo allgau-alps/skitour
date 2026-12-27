@@ -1,5 +1,54 @@
 [
   {
+    "profil_id": "AT-08-01-20261227-84800a",
+    "id": "AT-08-01-20261227-84800a",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-08-01",
+    "region": "Vorarlberg",
+    "datum": "2026-12-27 09:50:00",
+    "ort": "Vordergnitzalpe",
+    "location": "Vordergnitzalpe",
+    "seehoehe": 1679,
+    "elevation": 1679,
+    "latitude": 47.2835668,
+    "longitude": 9.800875,
+    "hangneigung": 30,
+    "neigung": 30,
+    "slope": 30,
+    "exposition": 7,
+    "exposition_id": 7,
+    "aspect": "W",
+    "snowHeight": 115,
+    "ectScore": "ECTN12,ECTN15",
+    "rbScore": null,
+    "kbtScore": "KBT-strong-stepped",
+    "stability": "good",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 12,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      },
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 15,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      }
+    ]
+  },
+  {
     "profil_id": "DE-BY-12-20261226-65177d",
     "id": "DE-BY-12-20261226-65177d",
     "legacy_id": null,
