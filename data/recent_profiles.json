@@ -46,7 +46,8 @@
           "text": "no propagation (N)"
         }
       }
-    ]
+    ],
+    "avalancheReportId": "AT-08-01-20261227-84800a"
   },
   {
     "profil_id": "DE-BY-12-20261226-65177d",
@@ -792,56 +793,6 @@
         "height": null,
         "result": {
           "text": "propagation (P)"
-        }
-      }
-    ]
-  },
-  {
-    "profil_id": "AT-07-01-20261206-34",
-    "id": "AT-07-01-20261206-34",
-    "legacy_id": null,
-    "source": "avalanche.report",
-    "avalancheRegion": "AT-07-01",
-    "region": "Tirol",
-    "datum": "2026-12-06 13:00:00",
-    "ort": "Hahnenkamm Reutte",
-    "location": "Hahnenkamm Reutte",
-    "seehoehe": 1885,
-    "elevation": 1885,
-    "latitude": 47.478638,
-    "longitude": 10.642061,
-    "hangneigung": 38,
-    "neigung": 38,
-    "slope": 38,
-    "exposition": 2,
-    "exposition_id": 2,
-    "aspect": "NE",
-    "snowHeight": 36,
-    "ectScore": "ECTN8,ECTN24",
-    "rbScore": null,
-    "kbtScore": null,
-    "stability": "fair",
-    "external_url": "https://lawinen.report/profiles",
-    "avalancheReportId": "AT-07-01-20261206-34",
-    "stability_tests": [
-      {
-        "type": {
-          "text": "ECT"
-        },
-        "step": 8,
-        "height": null,
-        "result": {
-          "text": "no propagation (N)"
-        }
-      },
-      {
-        "type": {
-          "text": "ECT"
-        },
-        "step": 24,
-        "height": null,
-        "result": {
-          "text": "no propagation (N)"
         }
       }
     ]
