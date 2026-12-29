@@ -36,6 +36,46 @@
           "text": "propagation (P)"
         }
       }
+    ],
+    "avalancheReportId": "AT-07-01-20261229-2b25b2"
+  },
+  {
+    "profil_id": "AT-07-01-20261229-70509f",
+    "id": "AT-07-01-20261229-70509f",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "region": "Tirol",
+    "datum": "2026-12-29 11:00:00",
+    "ort": "Jöchelspitze",
+    "location": "Jöchelspitze",
+    "seehoehe": 1698,
+    "elevation": 1698,
+    "latitude": 47.2731,
+    "longitude": 10.3662,
+    "hangneigung": 3,
+    "neigung": 3,
+    "slope": 3,
+    "exposition": 5,
+    "exposition_id": 5,
+    "aspect": "S",
+    "snowHeight": 93,
+    "ectScore": "ECTN8",
+    "rbScore": null,
+    "kbtScore": null,
+    "stability": "fair",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 8,
+        "height": null,
+        "result": {
+          "text": "no propagation (N)"
+        }
+      }
     ]
   },
   {
