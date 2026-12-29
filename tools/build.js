@@ -3,6 +3,7 @@ const path = require('path');
 const { PATHS } = require('./lib/config');
 const { log: logger } = require('./lib/utils');
 const { buildPdfArchive } = require('./lib/builders/buildPdfArchive');
+const { pruneFalsePdfVersions } = require('./lib/prunePdfVersions');
 const { buildWeatherPages } = require('./lib/builders/buildWeatherPages');
 const { buildIncidentPages } = require('./lib/builders/buildIncidentPages');
 const { buildProfilePages } = require('./lib/builders/buildProfilePages');
@@ -26,6 +27,12 @@ async function main() {
             fs.mkdirSync(PATHS.archive, { recursive: true });
         }
     }, logger);
+
+    // Prune false forecast-PDF versions (content-identical duplicates
+    // archived before PR #7) before the archive builder runs, so month
+    // pages regenerate without links to the deleted files. Current
+    // season only; genuine updates are kept. See lib/prunePdfVersions.js.
+    await runBuilder(results, 'pruneFalsePdfVersions', () => pruneFalsePdfVersions(), logger);
 
     // Phase 1: Run independent builders in parallel.
     // Note: uploads are fetched once, in fetch:all (fetch:uploads),

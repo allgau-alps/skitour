@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Daily avalanche bulletin archiver",
   "scripts": {
-    "test": "node tools/test_restart.js && node tools/test_backfill.js && node tools/test_robustness.js && node tools/test_cleanup_incidents.js && node tools/test_pdf_versions.js",
+    "test": "node tools/test_restart.js && node tools/test_backfill.js && node tools/test_robustness.js && node tools/test_cleanup_incidents.js && node tools/test_pdf_versions.js && node tools/test_pdf_prune.js",
     "test:smoke": "node tools/test_smoke.js",
     "test:restart": "node tools/test_restart.js",
     "test:backfill": "node tools/test_backfill.js",
@@ -23,7 +23,8 @@
     "fetch:all": "npm-run-all -p --continue-on-error fetch:daily fetch:weather:all fetch:report fetch:uploads fetch:chain:profiles",
     "serve": "npx --yes serve@14 .",
     "lint": "eslint tools snow-depth",
-    "lint:fix": "eslint tools snow-depth --fix"
+    "lint:fix": "eslint tools snow-depth --fix",
+    "test:prune": "node tools/test_pdf_prune.js"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.8.11",
