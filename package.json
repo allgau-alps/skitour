@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "Daily avalanche bulletin archiver",
   "scripts": {
-    "test": "node tools/test_restart.js && node tools/test_backfill.js && node tools/test_robustness.js && node tools/test_cleanup_incidents.js",
+    "test": "node tools/test_restart.js && node tools/test_backfill.js && node tools/test_robustness.js && node tools/test_cleanup_incidents.js && node tools/test_pdf_versions.js",
     "test:smoke": "node tools/test_smoke.js",
     "test:restart": "node tools/test_restart.js",
     "test:backfill": "node tools/test_backfill.js",
     "test:robustness": "node tools/test_robustness.js && node tools/test_cleanup_incidents.js",
+    "test:pdf": "node tools/test_pdf_versions.js",
     "build": "node tools/build.js",
     "fetch:daily": "node tools/fetch_daily.js",
     "fetch:weather": "node tools/fetch_weather.js",

@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const zlib = require('zlib');
 const { log } = require('./lib/utils');
 const { downloadImageWithRetry } = require('./lib/fetcher'); // Generic file downloader
 const { REGION_PDF_MAP, PATHS } = require('./lib/config');
@@ -103,6 +105,76 @@ function buildPdfUrl(bulletin, dateStr, sourceType, regionId, slug) {
     return null;
 }
 
+/**
+ * Content fingerprint of a bulletin PDF, ignoring regeneration noise.
+ *
+ * The per-region PDF endpoints regenerate the PDF on every request:
+ * CreationDate/ModDate, the XMP metadata packet and object ordering
+ * differ between downloads of the SAME bulletin, so a byte-for-byte
+ * comparison always reports "updated" and archives a false version
+ * (verified 28 Dec 2026: 7 of 8 sampled plain vs _v2 pairs from
+ * 24-27 Dec were text-identical; the eighth was a genuine update).
+ *
+ * The fingerprint hashes the decompressed content streams (page
+ * content, fonts, images), sorted so object order does not matter,
+ * excluding the XMP metadata stream, whose dates/IDs are exactly the
+ * regeneration noise. A genuine bulletin update changes page content
+ * and therefore the fingerprint. Returns null when no streams can be
+ * extracted, so callers can fall back to byte comparison rather than
+ * silently treating an unparseable PDF as unchanged.
+ */
+function pdfContentFingerprint(buf) {
+    const hashes = [];
+    let pos = 0;
+    while (pos < buf.length) {
+        const kw = buf.indexOf('stream', pos);
+        if (kw === -1) break;
+        // Skip the 'stream' inside 'endstream'.
+        if (kw >= 3 && buf.toString('ascii', kw - 3, kw) === 'end') { pos = kw + 6; continue; }
+        let start = kw + 6;
+        if (buf[start] === 0x0d && buf[start + 1] === 0x0a) start += 2;
+        else if (buf[start] === 0x0a || buf[start] === 0x0d) start += 1;
+        else { pos = kw + 6; continue; } // 'stream' as part of other data
+
+        // Prefer the dictionary /Length for exact stream bytes; the
+        // dictionary immediately precedes the stream keyword.
+        let raw = null;
+        const dictText = buf.toString('latin1', Math.max(0, kw - 1024), kw);
+        const lenMatch = /\/Length\s+(\d+)\s*(?:>>|\/)/.exec(dictText.slice(dictText.lastIndexOf('<<')));
+        if (lenMatch) {
+            const len = parseInt(lenMatch[1], 10);
+            if (len > 0 && start + len <= buf.length) raw = buf.subarray(start, start + len);
+        }
+        if (!raw) {
+            const end = buf.indexOf('endstream', start);
+            if (end === -1) break;
+            raw = buf.subarray(start, end);
+            // Strip the EOL that precedes endstream but is not stream data.
+            if (raw.length >= 2 && raw[raw.length - 2] === 0x0d && raw[raw.length - 1] === 0x0a) raw = raw.subarray(0, raw.length - 2);
+            else if (raw.length >= 1 && (raw[raw.length - 1] === 0x0a || raw[raw.length - 1] === 0x0d)) raw = raw.subarray(0, raw.length - 1);
+        }
+        pos = start + raw.length;
+
+        let decoded;
+        try { decoded = zlib.inflateSync(raw); } catch (e) { decoded = raw; }
+        // XMP metadata carries creation/modify dates and document IDs:
+        // regeneration noise, not bulletin content.
+        if (decoded.subarray(0, 1024).includes('xmpmeta')) continue;
+        hashes.push(crypto.createHash('sha256').update(decoded).digest('hex'));
+    }
+    if (hashes.length === 0) return null;
+    hashes.sort();
+    return crypto.createHash('sha256').update(hashes.join('\n')).digest('hex');
+}
+
+/** True when two PDFs carry the same bulletin content (see above). */
+function pdfsContentEqual(bufA, bufB) {
+    if (bufA.equals(bufB)) return true;
+    const fpA = pdfContentFingerprint(bufA);
+    const fpB = pdfContentFingerprint(bufB);
+    return fpA !== null && fpA === fpB;
+}
+
 /** Version suffix for an archived update, from publicationTime (UTC). */
 function versionSuffix(bulletin) {
     if (bulletin.publicationTime) {
@@ -136,36 +208,39 @@ async function fetchRegionPdf(bulletin, dateStr, url, slug) {
         return 'new';
     }
 
-    // File exists - download to temp and compare for an updated bulletin.
+    // File exists - download to temp and compare CONTENT (not bytes:
+    // the endpoint regenerates the PDF each request, so identical
+    // bulletins never download byte-identical) against every version
+    // already archived for this date, base file included. Matching
+    // any of them means no update: this also makes the first run
+    // after this fix a no-op for dates that already carry a false
+    // _v2, and stops a genuine update being re-archived on later runs.
     const tempDest = baseDest + '.tmp';
     try {
         await downloadPdfChecked(url, tempDest);
-
-        const bufBase = fs.readFileSync(baseDest);
         const bufNew = fs.readFileSync(tempDest);
-        if (bufBase.equals(bufNew)) {
-            fs.unlinkSync(tempDest);
-            return undefined;
+
+        const dir = path.dirname(baseDest);
+        const archived = fs.readdirSync(dir)
+            .filter(name => name === `${dateStr}.pdf`
+                || (name.startsWith(`${dateStr}_`) && name.endsWith('.pdf')));
+        for (const name of archived) {
+            if (pdfsContentEqual(fs.readFileSync(path.join(dir, name)), bufNew)) {
+                log.info(`  ${slug}/${dateStr}: bulletin unchanged (matches ${name}).`);
+                fs.unlinkSync(tempDest);
+                return undefined;
+            }
         }
 
         log.info(`  Update detected for ${slug}/${dateStr}.pdf!`);
         let suffix = versionSuffix(bulletin);
-        let versionDest = path.join(PATHS.pdfs, slug, `${dateStr}${suffix}.pdf`);
-
-        if (fs.existsSync(versionDest)) {
-            if (fs.readFileSync(versionDest).equals(bufNew)) {
-                log.info(`  Update matches existing ${dateStr}${suffix}.pdf. Skipping.`);
-                fs.unlinkSync(tempDest);
-                return undefined;
-            }
-            // Same timestamp but different content: append _v2.
-            suffix += '_v2';
-            versionDest = path.join(PATHS.pdfs, slug, `${dateStr}${suffix}.pdf`);
-            if (fs.existsSync(versionDest) && fs.readFileSync(versionDest).equals(bufNew)) {
-                log.info(`  Update matches existing ${dateStr}${suffix}.pdf. Skipping.`);
-                fs.unlinkSync(tempDest);
-                return undefined;
-            }
+        let versionDest = path.join(dir, `${dateStr}${suffix}.pdf`);
+        // Same publication timestamp but different content already
+        // archived under that name: take the next free _vN name
+        // rather than overwriting an archived version.
+        for (let n = 2; fs.existsSync(versionDest); n++) {
+            suffix = `${versionSuffix(bulletin)}_v${n}`;
+            versionDest = path.join(dir, `${dateStr}${suffix}.pdf`);
         }
 
         fs.renameSync(tempDest, versionDest);
@@ -236,4 +311,4 @@ async function processBulletinForPdfs(bulletin, dateStr, sourceType = 'lawinen-w
     return { status: resultStatus, errors };
 }
 
-module.exports = { processBulletinForPdfs, buildPdfUrl, assertValidPdf };
+module.exports = { processBulletinForPdfs, buildPdfUrl, assertValidPdf, pdfContentFingerprint, pdfsContentEqual };
