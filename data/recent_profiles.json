@@ -1,5 +1,44 @@
 [
   {
+    "profil_id": "AT-07-01-20261229-2b25b2",
+    "id": "AT-07-01-20261229-2b25b2",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "AT-07-01",
+    "region": "Tirol",
+    "datum": "2026-12-29 12:30:00",
+    "ort": "höfen",
+    "location": "höfen",
+    "seehoehe": 1742,
+    "elevation": 1742,
+    "latitude": 47.474654,
+    "longitude": 10.644413,
+    "hangneigung": 33,
+    "neigung": 33,
+    "slope": 33,
+    "exposition": 3,
+    "exposition_id": 3,
+    "aspect": "E",
+    "snowHeight": 65,
+    "ectScore": "ECTP0",
+    "rbScore": null,
+    "kbtScore": null,
+    "stability": "very-poor",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 0,
+        "height": null,
+        "result": {
+          "text": "propagation (P)"
+        }
+      }
+    ]
+  },
+  {
     "profil_id": "AT-08-01-20261227-84800a",
     "id": "AT-08-01-20261227-84800a",
     "legacy_id": null,
