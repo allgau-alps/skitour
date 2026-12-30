@@ -1,5 +1,44 @@
 [
   {
+    "profil_id": "DE-BY-12-20261230-2d0519",
+    "id": "DE-BY-12-20261230-2d0519",
+    "legacy_id": null,
+    "source": "avalanche.report",
+    "avalancheRegion": "DE-BY-12",
+    "region": "Allgäuer Alpen Mitte",
+    "datum": "2026-12-30 11:00:31",
+    "ort": "Torkopf",
+    "location": "Torkopf",
+    "seehoehe": 1905,
+    "elevation": 1905,
+    "latitude": 47.377009649554424,
+    "longitude": 10.127045350859078,
+    "hangneigung": 34,
+    "neigung": 34,
+    "slope": 34,
+    "exposition": 1,
+    "exposition_id": 1,
+    "aspect": "N",
+    "snowHeight": 80,
+    "ectScore": "ECTP0",
+    "rbScore": null,
+    "kbtScore": "KBT-light-smooth",
+    "stability": "very-poor",
+    "external_url": "https://lawinen.report/profiles",
+    "stability_tests": [
+      {
+        "type": {
+          "text": "ECT"
+        },
+        "step": 0,
+        "height": null,
+        "result": {
+          "text": "propagation (P)"
+        }
+      }
+    ]
+  },
+  {
     "profil_id": "AT-07-01-20261229-2b25b2",
     "id": "AT-07-01-20261229-2b25b2",
     "legacy_id": null,
