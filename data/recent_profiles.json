@@ -878,46 +878,6 @@
     ]
   },
   {
-    "profil_id": "AT-07-01-20261211-10",
-    "id": "AT-07-01-20261211-10",
-    "legacy_id": null,
-    "source": "avalanche.report",
-    "avalancheRegion": "AT-07-01",
-    "region": "Tirol",
-    "datum": "2026-12-11 07:30:00",
-    "ort": "6604 Höfen",
-    "location": "6604 Höfen",
-    "seehoehe": 1742,
-    "elevation": 1742,
-    "latitude": 47.474606,
-    "longitude": 10.64455,
-    "hangneigung": 32,
-    "neigung": 32,
-    "slope": 32,
-    "exposition": 3,
-    "exposition_id": 3,
-    "aspect": "E",
-    "snowHeight": 54,
-    "ectScore": "ECTP0",
-    "rbScore": null,
-    "kbtScore": null,
-    "stability": "very-poor",
-    "external_url": "https://lawinen.report/profiles",
-    "avalancheReportId": "AT-07-01-20261211-10",
-    "stability_tests": [
-      {
-        "type": {
-          "text": "ECT"
-        },
-        "step": 0,
-        "height": null,
-        "result": {
-          "text": "propagation (P)"
-        }
-      }
-    ]
-  },
-  {
     "profil_id": 25813,
     "id": "AT-08-02-20260405-L25813",
     "legacy_id": 25813,
